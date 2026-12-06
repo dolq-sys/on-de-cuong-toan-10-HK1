@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài giảng chữa đề Toán 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=League+Spartan:wght@600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: tiết chữa đề trên máy chiếu — to, rõ, từng bước
+   IDEA: bộ slide theo mẫu "Assessment in CLIL" của thầy: khối phẳng màu pastel, minh hoạ SVG khối
+   PICTURE: mỗi dạng có một hình minh hoạ lớn; mỗi bài có hình vẽ toán học riêng
+   COLOUR and TYPE: xanh lá #4E9A6B, cam #EE7D45, vàng #F6BE4A, xanh dương #4A93D6, hồng #EA7486; Bricolage Grotesque + League Spartan
+   LAYOUT: khung 1600×900 co giãn theo màn hình, mũi tên → hiện từng bước lời giải */
+:root{--ink:#18201B;--muted:#56605A;--faint:#89928C;--line:#E6E8E6;--g:#4E9A6B;--gd:#3A7A52;--gt:#E7F3EA;--o:#EE7D45;--od:#C9612F;--ot:#FDECE2;--y:#F6BE4A;--yd:#B9831A;--yt:#FDF7E3;--b:#4A93D6;--bd:#3576B4;--bt:#E7F1FB;--p:#EA7486;--pd:#C85567;--pt:#FCE9EC;--grey:#F1F1F0;--grey2:#E4E5E3;--head:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;--geo:'League Spartan','Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:var(--head);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;color:inherit}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:#fff;transform:translate(-50%,-50%);transform-origin:center;overflow:hidden}
+.prog{position:absolute;left:0;top:0;right:0;height:6px;background:var(--grey);z-index:5}
+.prog i{display:block;height:100%;width:0;background:var(--g);border-radius:0 3px 3px 0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.slide{position:absolute;inset:0;padding:64px 96px 60px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;font-weight:500}
+.slide.active{opacity:1;visibility:visible;transition:opacity .4s ease}
+.slide.active .rv{animation:rise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*85ms + 100ms)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.slide.active .ill{animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,0)*85ms + 250ms)}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.frag{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.frag.on{opacity:1;transform:none}
+h1{font:800 104px/1 var(--head);letter-spacing:-.035em;margin:0}
+h2{font:800 50px/1.06 var(--head);letter-spacing:-.03em;margin:14px 0 0}
+h3{font:700 28px/1.15 var(--geo);margin:0}
+p{margin:0}
+.kicker{display:flex;align-items:center;gap:12px;font:700 20px/1 var(--geo);letter-spacing:.04em;color:var(--gd)}
+.pill{background:var(--gd);color:#fff;border-radius:999px;padding:7px 13px 5px}
+.tag{display:inline-block;background:var(--y);color:var(--ink);font:800 18px/1 var(--geo);letter-spacing:.04em;padding:9px 16px 7px;border-radius:999px}
+.tag.p{background:var(--p);color:#fff}.tag.b{background:var(--b);color:#fff}
+.lead{font-size:29px;line-height:1.35;color:var(--muted)}
+.body{font-size:25px;line-height:1.45}
+mark{background:var(--yt);color:inherit;padding:0 .2em;border-radius:6px;box-shadow:inset 0 -.32em 0 #FBE3A3}
+b{font-weight:750}
+.box{border-radius:28px;padding:26px 30px;background:var(--grey)}
+.box.g{background:var(--gt)}.box.o{background:var(--ot)}.box.y{background:var(--yt)}.box.b{background:var(--bt)}.box.p{background:var(--pt)}
+.box.gd{background:var(--g);color:#fff}.box.dark{background:var(--ink);color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 19px/1 var(--geo);padding:15px 22px 13px;border-radius:16px;border:0;background:var(--grey);cursor:pointer;color:var(--ink)}
+.btn:hover{filter:brightness(.95)}.btn:active{transform:scale(.97)}
+.btn.y{background:var(--y)}.btn.w{background:#fff}
+.btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.ref{position:absolute;left:96px;bottom:26px;font-size:17px;color:var(--faint)}
+</style>
+
+<div id="deck"><div class="prog"><i id="progBar"></i></div>
+
+<!-- ============ MỞ ĐẦU ============ -->
+<style>
+.title-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;height:100%}
+.title-wrap .lead{margin-top:28px;font-size:31px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;font:600 21px var(--geo)}
+.chips span,.chips b{background:var(--grey);border-radius:999px;padding:11px 18px 9px}
+.chips b{background:var(--ink);color:#fff}
+.titleart{position:relative;height:660px;padding:0;overflow:hidden}
+.titleart>div{position:absolute}
+</style>
+<section class="slide" data-part="Mở đầu" data-title="Chữa đề ôn tập cuối HK I">
+ <div class="title-wrap">
+  <div>
+   <div class="kicker rv"><span class="pill">Toán 10</span>Ôn tập cuối học kì I</div>
+   <h1 class="rv" style="--i:1;margin-top:26px">Chữa đề<br>04 &amp; 05</h1>
+   <p class="lead rv" style="--i:2">Phần III <b style="color:var(--ink)">trả lời ngắn</b> và Phần IV <b style="color:var(--ink)">tự luận</b> — chữa theo dạng, rồi luyện bài tương tự.</p>
+   <div class="chips rv" style="--i:3"><b>12 bài gốc</b><span>12 bài tương tự</span><span>5 dạng toán</span></div>
+  </div>
+  <div class="box y titleart rv" style="--i:2">
+   <div style="left:50%;top:50%;transform:translate(-50%,-50%)"><svg class="ill" width="360" height="360" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M10 108 L60 14 L110 108z" fill="#EE7D45"/><path d="M60 14 L110 108 H60z" fill="#C9612F" opacity=".35"/>
+    <path d="M32 108 L60 56 L88 108z" fill="#FDF7E3"/>
+    <circle cx="60" cy="14" r="7" fill="#18201B"/><circle cx="10" cy="108" r="7" fill="#18201B"/><circle cx="110" cy="108" r="7" fill="#18201B"/></svg></div>
+   <div style="left:46px;top:46px"><svg class="ill" style="--i:2" width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="100" width="100" height="8" rx="4" fill="#AEB8B3"/><rect x="18" y="56" width="22" height="44" rx="6" fill="#4E9A6B"/><rect x="49" y="28" width="22" height="72" rx="6" fill="#4A93D6"/><rect x="80" y="72" width="22" height="28" rx="6" fill="#EA7486"/><rect x="29" y="56" width="11" height="44" fill="#3A7A52" opacity=".45"/><rect x="60" y="28" width="11" height="72" fill="#3576B4" opacity=".5"/></svg></div>
+   <div style="right:40px;top:60px"><svg class="ill" style="--i:3" width="150" height="150" viewBox="0 0 120 120" aria-hidden="true"><path d="M14 100 L96 22" stroke="#4E9A6B" stroke-width="10" stroke-linecap="round"/><path d="M104 14 l-6 26 -20 -20z" fill="#4E9A6B"/><path d="M14 100 H92" stroke="#4A93D6" stroke-width="10" stroke-linecap="round"/><path d="M110 100 l-22 12 v-24z" fill="#4A93D6"/><circle cx="14" cy="100" r="9" fill="#18201B"/></svg></div>
+   <div style="right:60px;bottom:40px"><svg class="ill" style="--i:4" width="140" height="140" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="#4A93D6"/><circle cx="60" cy="60" r="36" fill="#E7F1FB"/><path d="M60 60 L96 60" stroke="#18201B" stroke-width="7" stroke-linecap="round"/><path d="M60 60 L38 30" stroke="#EE7D45" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#18201B"/></svg></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.roadgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:40px}
+.road{display:flex;flex-direction:column;min-height:560px;padding:28px 26px 24px}
+.road .n{font:800 56px/1 var(--geo);opacity:.25}
+.road h3{margin-top:18px;font-size:28px}
+.road ul{list-style:none;margin:18px 0 0;padding:0}
+.road li{font-size:21px;line-height:1.3;margin:10px 0;padding-left:20px;position:relative}
+.road li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.35}
+.road .who{margin-top:auto;font:700 18px var(--geo);color:var(--muted)}
+</style>
+<section class="slide" data-part="Mở đầu" data-title="Lộ trình 5 dạng">
+ <div class="kicker rv">Lộ trình</div><h2 class="rv" style="--i:1">12 bài gốc, gom lại thành 5 dạng</h2>
+ <div class="roadgrid">
+  <div class="box g road rv" style="--i:1"><span class="n">01</span><h3>Thống kê</h3><ul><li>Tứ phân vị</li><li>Giá trị bất thường</li><li>Trung vị</li></ul><div class="who">Đề 05 · III.1 — Đề 04 · III.4</div></div>
+  <div class="box y road rv" style="--i:2"><span class="n">02</span><h3>Định lí sin, côsin</h3><ul><li>Bán kính đường tròn ngoại tiếp</li><li>Đo khoảng cách thực tế</li></ul><div class="who">Đề 05 · III.2 — Đề 04 · III.1</div></div>
+  <div class="box o road rv" style="--i:3"><span class="n">03</span><h3>Tổng hợp lực</h3><ul><li>Quy tắc hình bình hành</li><li>Ba lực cân bằng</li><li>Lực vuông góc</li></ul><div class="who">Đề 05 · III.3 — Đề 04 · III.2, IV.1b</div></div>
+  <div class="box b road rv" style="--i:4"><span class="n">04</span><h3>Toạ độ vectơ</h3><ul><li>Chuyển động thẳng đều</li><li>Hình chiếu vuông góc</li><li>Tìm điểm, hình bình hành</li></ul><div class="who">Đề 05 · III.4, IV.1 — Đề 04 · III.3, IV.2</div></div>
+  <div class="box p road rv" style="--i:5"><span class="n">05</span><h3>Phân tích vectơ</h3><ul><li>Theo hai vectơ cơ sở</li><li>Tích vô hướng</li><li>Trọng tâm</li></ul><div class="who">Đề 04 · IV.1a — Đề 05 · IV.2</div></div>
+ </div>
+</section>
+
+<!-- shared styles for dividers, problems, practice -->
+<style>
+.divider{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:center;height:100%}
+.divider .big{font:800 200px/.8 var(--geo);color:var(--grey2);letter-spacing:-.04em}
+.divider h1{font-size:82px;margin-top:22px}
+.divider .sub{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.divider .sub div{background:var(--grey);border-radius:20px;padding:16px 20px;font-size:21px;color:var(--muted)}
+.divider .sub b{display:block;font:700 15px var(--geo);letter-spacing:.06em;color:var(--ink);margin-bottom:6px}
+.divart{height:600px;display:grid;place-items:center;padding:0}
+.prob{display:grid;grid-template-columns:660px 1fr;gap:44px;height:100%;align-items:start}
+.prob h2{font-size:44px}
+.de{margin-top:20px;font-size:24px;line-height:1.45;padding:24px 28px}
+.de p+p{margin-top:8px}
+.fig{margin-top:18px;display:flex;justify-content:center}
+.fig svg{display:block}
+.data{display:grid;grid-template-columns:repeat(10,1fr);border-radius:14px;overflow:hidden;margin-top:12px;font:700 22px var(--geo);text-align:center;background:#fff}
+.data span{padding:9px 0 7px;border-right:2px solid var(--grey);border-bottom:2px solid var(--grey)}
+.qhead{font:700 22px var(--geo);color:var(--muted);margin-bottom:14px}
+.steps{display:flex;flex-direction:column;gap:9px}
+.st{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--grey);border-radius:20px;padding:11px 18px;font-size:21px;line-height:1.4}
+.st .n{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 20px var(--geo)}
+.ans{display:flex;align-items:center;gap:18px;background:var(--g);color:#fff;border-radius:22px;padding:13px 22px;font:800 28px var(--geo)}
+.ans small{font:700 17px var(--geo);opacity:.8;letter-spacing:.06em}
+.warn{background:var(--ot);border-radius:22px;padding:11px 20px;font-size:18px;line-height:1.38}
+.warn b{color:var(--od);font-family:var(--geo)}
+.prac{display:grid;gap:24px;margin-top:30px;align-items:start}
+.prac.c2{grid-template-columns:1fr 1fr}.prac.c3{grid-template-columns:repeat(3,1fr)}
+.prac .box{font-size:23px;line-height:1.45}
+.prac .box p+p{margin-top:8px}
+.prac .sol{margin-top:16px;background:var(--g);color:#fff;border-radius:20px;padding:16px 20px;font-size:21px;line-height:1.45}
+.prac .sol .r{font:800 28px var(--geo);margin-top:6px;display:block}
+.prac .sol .katex{color:#fff}
+.hl{color:var(--od);font-weight:800}
+.rule{background:var(--bt);border-radius:22px;padding:14px 22px;font-size:20px;line-height:1.45;margin-bottom:12px}
+.rule .lb{display:block;font:800 15px var(--geo);letter-spacing:.06em;color:var(--bd);margin-bottom:4px}
+.rule p+p{margin-top:3px}
+.rule .lb em{font-style:normal;font-weight:600;letter-spacing:0;color:var(--faint)}
+.ri .q{color:var(--faint);font-style:italic;border-bottom:2px dashed var(--grey2)}
+.ri:has(.fx.on) .q{display:none}
+.ri .fx.frag{display:inline-block;transform:none}
+.ri .fx:not(.on){position:absolute;visibility:hidden}
+
+.st .n:empty{visibility:hidden}
+.st .why{display:block;font-size:17px;line-height:1.35;color:var(--muted);margin-top:3px}
+.hint{margin-top:10px;font-size:18px;line-height:1.4;color:var(--bd);background:#fff;border-radius:14px;padding:8px 12px}
+.hint b{font-family:var(--geo)}
+
+</style>
+
+<!-- ============ DẠNG 1 ============ -->
+<section class="slide" data-part="Dạng 1" data-title="Dạng 1 — Thống kê">
+ <div class="divider"><div><div class="big rv">01</div><h1 class="rv" style="--i:1">Thống kê:<br>tứ phân vị, trung vị</h1>
+  <div class="sub rv" style="--i:2"><div><b>Đề 05 · III.1</b>Tổng giá trị bất thường</div><div><b>Đề 04 · III.4</b>Trung vị</div><div><b>Chú ý</b>Hai đề dùng chung một mẫu số liệu</div></div></div>
+  <div class="box g divart rv" style="--i:2"><svg class="ill" width="380" height="380" viewBox="0 0 120 120" aria-hidden="true">
+   <rect x="8" y="104" width="104" height="6" rx="3" fill="#AEB8B3"/>
+   <rect x="34" y="40" width="44" height="36" rx="6" fill="#4E9A6B"/><rect x="56" y="40" width="22" height="36" fill="#3A7A52" opacity=".5"/>
+   <rect x="54" y="36" width="5" height="44" rx="2.5" fill="#18201B"/>
+   <path d="M18 58 H34 M78 58 H94" stroke="#18201B" stroke-width="4" stroke-linecap="round"/>
+   <path d="M18 50 v16 M94 50 v16" stroke="#18201B" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="8" cy="58" r="5" fill="#EE7D45"/><circle cx="112" cy="58" r="5" fill="#EE7D45"/>
+   <g fill="#F6BE4A"><rect x="20" y="88" width="10" height="14" rx="3"/><rect x="34" y="82" width="10" height="20" rx="3"/><rect x="48" y="84" width="10" height="18" rx="3"/><rect x="62" y="80" width="10" height="22" rx="3"/><rect x="76" y="88" width="10" height="14" rx="3"/></g></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 1" data-title="Đề 05 · III.1 — Giá trị bất thường">
+ <div class="prob">
+  <div><span class="tag rv">Đề 05 · Phần III · Câu 1</span><h2 class="rv" style="--i:1">Tổng các giá trị bất thường</h2>
+   <div class="box de rv" style="--i:2"><p>Hàm lượng Natri (mg) trong 100 g một số loại ngũ cốc:</p>
+    <div class="data"><span>0</span><span>340</span><span>70</span><span>140</span><span>200</span><span>180</span><span>210</span><span>150</span><span>100</span><span>130</span><span>140</span><span>180</span><span>190</span><span>160</span><span>290</span><span>50</span><span>220</span><span>180</span><span>200</span><span>210</span></div>
+    <p style="margin-top:14px">Gọi $T$ là tổng các giá trị bất thường. Tính $T$.</p></div>
+   <div class="actions rv" style="--i:3"><button class="btn y" data-pick>Gọi một bạn</button><button class="btn" data-timer="120">Nghĩ 2 phút</button></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Tứ phân vị $Q_1$, $Q_3$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">sắp xếp tăng dần, chia đôi dãy; $Q_1$ = trung vị nửa dưới, $Q_3$ = trung vị nửa trên</span></p><p class="ri"><b>Khoảng tứ phân vị:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\Delta_Q=Q_3-Q_1$</span></p><p class="ri"><b>Giá trị bất thường:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$x&lt;Q_1-1{,}5\Delta_Q$ hoặc $x&gt;Q_3+1{,}5\Delta_Q$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>Sắp xếp ($n=20$): 0, 50, 70, 100, <span class="hl">130, 140</span>, 140, 150, 160, 180 │ 180, 180, 190, 200, <span class="hl">200, 210</span>, 210, 220, 290, 340<span class="why">Vì sao: phải sắp xếp thì mới tìm được tứ phân vị. Mỗi nửa có 10 số.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$Q_1=\dfrac{130+140}{2}=135$, &nbsp; $Q_3=\dfrac{200+210}{2}=205$, &nbsp; $\Delta_Q=205-135=70$<span class="why">Vì sao: mỗi nửa có 10 số (chẵn) nên trung vị là trung bình của số thứ 5 và 6 trong nửa đó.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n">3</span><div>$135-1{,}5\cdot70=30$ và $205+1{,}5\cdot70=310$ ⇒ bất thường: <b>0</b> (&lt; 30) và <b>340</b> (&gt; 310)<span class="why">Áp dụng quy tắc giá trị bất thường.</span></div></div>
+   <div class="ans frag" data-f="7"><small>ĐÁP SỐ</small>T = 0 + 340 = 340</div>
+   <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> quên sắp xếp; bỏ sót giá trị 0; tưởng 290 là bất thường (290 &lt; 310).</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 1" data-title="Đề 04 · III.4 — Trung vị">
+<style>
+.s5top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.s5top h2{font-size:44px}
+.raw{margin-top:18px;padding:16px 22px}
+.raw .lbl,.srt .lbl{font:800 16px var(--geo);letter-spacing:.05em;color:var(--muted);margin-bottom:8px}
+.rr{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.rr+.rr{margin-top:6px}
+.rr span{background:#fff;border-radius:10px;text-align:center;font:700 24px var(--geo);padding:8px 0 5px}
+.srt{margin-top:16px;padding:14px 18px 18px}
+.seq{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}
+.seq div{position:relative;text-align:center}
+.seq b{display:block;font:700 15px var(--geo);color:var(--faint);margin-bottom:4px}
+.seq span{display:block;background:#fff;border-radius:10px;font:700 22px var(--geo);padding:9px 0 6px}
+.seq .mid span{background:var(--y)}.seq .mid b{color:var(--od)}
+.seq .ring{position:absolute;left:-5px;right:-5px;top:16px;bottom:-6px;border:4px solid var(--o);border-radius:50%}
+.split{position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--o)}
+.s5bot{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px;align-items:start}
+</style>
+ <div class="s5top"><div><span class="tag rv">Đề 04 · Phần III · Câu 4</span><h2 class="rv" style="--i:1">Tìm trung vị hàm lượng Natri</h2></div>
+  <div class="actions rv" style="--i:2;margin:0"><button class="btn y" data-pick>Gọi một bạn</button><button class="btn" data-timer="60">Nghĩ 1 phút</button></div></div>
+ <div class="box raw rv" style="--i:2"><div class="lbl">SỐ LIỆU ĐỀ CHO (mg) — CHƯA SẮP XẾP, n = 20</div><div class="rr"><span>0</span><span>340</span><span>70</span><span>140</span><span>200</span><span>180</span><span>210</span><span>150</span><span>100</span><span>130</span></div><div class="rr"><span>140</span><span>180</span><span>190</span><span>160</span><span>290</span><span>50</span><span>220</span><span>180</span><span>200</span><span>210</span></div></div>
+ <div class="box y srt frag" data-f="4"><div class="lbl">SẮP XẾP TĂNG DẦN — SỐ NHỎ PHÍA TRÊN LÀ SỐ THỨ TỰ</div><div class="seq"><div><b>1</b><span>0</span></div><div><b>2</b><span>50</span></div><div><b>3</b><span>70</span></div><div><b>4</b><span>100</span></div><div><b>5</b><span>130</span></div><div><b>6</b><span>140</span></div><div><b>7</b><span>140</span></div><div><b>8</b><span>150</span></div><div><b>9</b><span>160</span></div><div class="mid"><b>10</b><span>180</span><i class="ring frag" data-f="5"></i></div><div class="mid"><b>11</b><span>180</span><i class="ring frag" data-f="5"></i></div><div><b>12</b><span>180</span></div><div><b>13</b><span>190</span></div><div><b>14</b><span>200</span></div><div><b>15</b><span>200</span></div><div><b>16</b><span>210</span></div><div><b>17</b><span>210</span></div><div><b>18</b><span>220</span></div><div><b>19</b><span>290</span></div><div><b>20</b><span>340</span></div></div></div>
+ <div class="s5bot">
+  <div class="rule rv" style="--i:3;margin:0"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Bước đầu tiên:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">sắp xếp dãy số tăng dần</span></p><p class="ri"><b>$n$ lẻ:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">trung vị là số chính giữa, số thứ $\tfrac{n+1}{2}$</span></p><p class="ri"><b>$n$ chẵn:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">trung bình cộng của số thứ $\tfrac n2$ và số thứ $\tfrac n2+1$</span></p></div>
+  <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>Sắp xếp tăng dần, đánh số thứ tự từ 1 đến 20.<span class="why">Vì sao: trung vị là số đứng giữa của dãy <b>đã sắp xếp</b>.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$n=20$ chẵn ⇒ lấy số thứ $\tfrac{20}{2}=10$ và số thứ 11: cả hai đều là <b>180</b>.<span class="why">Áp dụng trường hợp $n$ chẵn.</span></div></div>
+   <div class="ans frag" data-f="6"><small>ĐÁP SỐ</small>$M_e=\dfrac{180+180}{2}=180$ mg</div>
+   <div class="warn frag" data-f="7"><b>Lỗi hay gặp:</b> lấy số giữa của bảng <i>chưa sắp xếp</i>; với $n$ chẵn chỉ lấy một số.</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 1" data-title="Luyện tập dạng 1">
+ <div class="kicker rv"><span class="pill" style="background:var(--pd)">Luyện tập</span>Dạng 1 · Thống kê</div><h2 class="rv" style="--i:1">Tự làm, rồi đối chiếu</h2>
+ <div class="prac c2">
+  <div class="box p rv" style="--i:2"><span class="tag p">Tương tự 1.1</span><p style="margin-top:14px">Thời gian tự học mỗi ngày (phút) của 16 học sinh:<br><b>60, 150, 45, 70, 5, 85, 55, 90, 40, 65, 75, 60, 95, 50, 80, 70</b></p><p>Tính $T$ = tổng các giá trị bất thường.</p>
+   <p class="hint"><b>Dùng:</b> Tứ phân vị, $\Delta_Q=Q_3-Q_1$, ngưỡng $Q_1-1{,}5\Delta_Q$ và $Q_3+1{,}5\Delta_Q$</p><div class="sol frag" data-f="1">Sắp xếp → $Q_1=52{,}5$; $Q_3=82{,}5$; $\Delta_Q=30$. Ngưỡng $7{,}5$ và $127{,}5$ ⇒ bất thường: 5 và 150.<span class="r">T = 155</span></div></div>
+  <div class="box p rv" style="--i:3"><span class="tag p">Tương tự 1.2</span><p style="margin-top:14px">Số cuốn sách đọc trong tháng của 12 bạn:<br><b>3, 7, 2, 5, 8, 4, 6, 5, 9, 1, 6, 10</b></p><p>Tìm trung vị.</p>
+   <p class="hint"><b>Dùng:</b> $n$ chẵn ⇒ trung vị = trung bình số thứ $\tfrac n2$ và $\tfrac n2+1$</p><div class="sol frag" data-f="2">1, 2, 3, 4, 5, <b>5, 6</b>, 6, 7, 8, 9, 10 ⇒ $M_e=\dfrac{5+6}{2}$<span class="r">Mₑ = 5,5</span></div></div>
+ </div>
+ <div class="actions rv" style="--i:4"><button class="btn" data-timer="300">Bấm giờ 5 phút</button><button class="btn y" data-pick>Gọi một bạn</button></div>
+</section>
+
+<!-- ============ DẠNG 2 ============ -->
+<section class="slide" data-part="Dạng 2" data-title="Dạng 2 — Định lí sin, côsin">
+ <div class="divider"><div><div class="big rv">02</div><h1 class="rv" style="--i:1">Định lí sin,<br>định lí côsin</h1>
+  <div class="sub rv" style="--i:2"><div><b>Biết cạnh + góc đối diện</b>$\dfrac{a}{\sin A}=2R$</div><div><b>Biết 2 cạnh + góc xen giữa</b>$c^2=a^2+b^2-2ab\cos C$</div></div></div>
+  <div class="box y divart rv" style="--i:2"><svg class="ill" width="380" height="380" viewBox="0 0 120 120" aria-hidden="true">
+   <circle cx="60" cy="62" r="50" fill="#4A93D6"/><circle cx="60" cy="62" r="42" fill="#E7F1FB"/>
+   <path d="M30 28 L20 84 L98 70z" fill="#EE7D45"/><path d="M30 28 L98 70 L60 77z" fill="#C9612F" opacity=".35"/>
+   <circle cx="30" cy="28" r="6" fill="#18201B"/><circle cx="20" cy="84" r="6" fill="#18201B"/><circle cx="98" cy="70" r="6" fill="#18201B"/></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 2" data-title="Đề 05 · III.2 — Chu vi hồ nước">
+ <div class="prob">
+  <div><span class="tag rv">Đề 05 · Phần III · Câu 2</span><h2 class="rv" style="--i:1">Chu vi hồ nước hình tròn</h2>
+   <div class="box de rv" style="--i:2"><p>Đo tại ba vị trí $A,B,C$ trên bờ hồ: $AC=3$ m, $\widehat{ABC}=60^\circ$. Chu vi hồ bằng $a\pi\sqrt b$ (m), $a,b$ nguyên, $1&lt;b&lt;8$. Tính $a+b$.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="300" height="300" viewBox="0 0 220 220" aria-label="Đường tròn qua A, B, C">
+    <circle cx="110" cy="110" r="90" fill="#E7F1FB" stroke="#4A93D6" stroke-width="4"/>
+    <polygon points="94,21 25,79 174,46" fill="#FDECE2" stroke="#EE7D45" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="110" y1="110" x2="174" y2="46" stroke="#18201B" stroke-width="2" stroke-dasharray="5 4"/><circle cx="110" cy="110" r="4" fill="#18201B"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="17" fill="#18201B"><text x="86" y="14">A</text><text x="180" y="44">C</text><text x="4" y="84">B</text><text x="146" y="92">R</text></g>
+    <text x="38" y="74" font-family="League Spartan,sans-serif" font-weight="700" font-size="14" fill="#C9612F">60°</text></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Định lí sin:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$ — cạnh chia sin của góc đối diện</span></p><p class="ri"><b>Chu vi đường tròn:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$C=2\pi R$</span></p><p class="ri"><b>$\sin60^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$=\tfrac{\sqrt3}{2}$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>Bờ hồ đi qua $A,B,C$ ⇒ bờ hồ là <b>đường tròn ngoại tiếp</b> tam giác $ABC$.<span class="why">Vì sao: đường tròn đi qua ba đỉnh tam giác chính là đường tròn ngoại tiếp.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$2R=\dfrac{AC}{\sin B}=\dfrac{3}{\frac{\sqrt3}{2}}=2\sqrt3$ ⇒ $R=\sqrt3$<span class="why">Định lí sin: cạnh $AC$ nằm đối diện góc $B$.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n">3</span><div>Chu vi $=2\pi R=2\pi\sqrt3$ ⇒ $a=2,\ b=3$<span class="why">Công thức chu vi, rồi so với dạng $a\pi\sqrt b$.</span></div></div>
+   <div class="ans frag" data-f="7"><small>ĐÁP SỐ</small>a + b = 5</div>
+   <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> nhầm $\dfrac{a}{\sin A}=R$ (đúng là $2R$); tính diện tích $\pi R^2$ thay cho chu vi.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 2" data-title="Đề 04 · III.1 — Khoảng cách qua hồ">
+ <div class="prob">
+  <div><span class="tag rv">Đề 04 · Phần III · Câu 1</span><h2 class="rv" style="--i:1">Đo khoảng cách qua hồ</h2>
+   <div class="box de rv" style="--i:2"><p>$A,B$ ở hai phía hồ. Chọn $C$: $CA=120$ m, $CB=150$ m, $\widehat{ACB}=70^\circ$. Tính $AB$ (làm tròn đến hàng đơn vị).</p></div>
+   <div class="fig rv" style="--i:3"><svg width="360" height="290" viewBox="0 0 240 190" aria-label="Tam giác ABC, góc C bằng 70 độ">
+    <path d="M30 52 Q110 -8 204 40 Q132 80 30 52Z" fill="#C7E0F6"/>
+    <line x1="30" y1="52" x2="204" y2="40" stroke="#C9612F" stroke-width="3" stroke-dasharray="7 5"/>
+    <polyline points="30,52 118,172 204,40" fill="none" stroke="#18201B" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M104 153 A22 22 0 0 0 131 152" fill="none" stroke="#EE7D45" stroke-width="3"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#18201B"><text x="12" y="54">A</text><text x="210" y="42">B</text><text x="112" y="190">C</text></g>
+    <g font-family="League Spartan,sans-serif" font-weight="700" font-size="14" fill="#56605A"><text x="26" y="122">120 m</text><text x="168" y="122">150 m</text></g>
+    <text x="104" y="144" font-family="League Spartan,sans-serif" font-weight="700" font-size="14" fill="#C9612F">70°</text></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Định lí côsin:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$c^2=a^2+b^2-2ab\cos C$, với $C$ là góc xen giữa hai cạnh $a$, $b$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="2"><span class="n">1</span><div>Đã biết $CA$, $CB$ và góc $C$ nằm giữa chúng ⇒ dùng định lí côsin để tính $AB$.<span class="why">Vì sao: không đo trực tiếp được $AB$ vì có hồ nước chắn ở giữa.</span></div></div>
+   <div class="st frag" data-f="3"><span class="n">2</span><div>$AB^2=120^2+150^2-2\cdot120\cdot150\cos70^\circ\approx24\,587{,}3$<span class="why">Thay $a=120$, $b=150$, $C=70^\circ$ vào công thức; bấm máy ở chế độ Degree.</span></div></div>
+   <div class="st frag" data-f="4"><span class="n">3</span><div>$AB=\sqrt{24\,587{,}3}\approx156{,}8$ m<span class="why">Công thức cho ra $AB^2$ nên phải lấy căn bậc hai.</span></div></div>
+   <div class="ans frag" data-f="5"><small>ĐÁP SỐ</small>AB ≈ 157 m</div>
+   <div class="warn frag" data-f="6"><b>Lỗi hay gặp:</b> máy tính để chế độ Radian — phải chuyển sang Degree; quên lấy căn bậc hai.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 2" data-title="Luyện tập dạng 2">
+ <div class="kicker rv"><span class="pill" style="background:var(--pd)">Luyện tập</span>Dạng 2 · Định lí sin, côsin</div><h2 class="rv" style="--i:1">Tự làm, rồi đối chiếu</h2>
+ <div class="prac c2">
+  <div class="box p rv" style="--i:2"><span class="tag p">Tương tự 2.1</span><p style="margin-top:14px">Ba cabin $A,B,C$ nằm trên một vòng đu quay hình tròn: $BC=6$ m, $\widehat{BAC}=45^\circ$. Chu vi vòng đu quay bằng $a\pi\sqrt b$ (m), $a,b$ nguyên, $1&lt;b&lt;8$. Tính $a+b$.</p>
+   <p class="hint"><b>Dùng:</b> Định lí sin $\tfrac{a}{\sin A}=2R$; chu vi $2\pi R$</p><div class="sol frag" data-f="1">$2R=\dfrac{6}{\sin45^\circ}=6\sqrt2$ ⇒ $R=3\sqrt2$; chu vi $=6\pi\sqrt2$ ⇒ $a=6,\ b=2$.<span class="r">a + b = 8</span></div></div>
+  <div class="box p rv" style="--i:3"><span class="tag p">Tương tự 2.2</span><p style="margin-top:14px">$A,B$ ở hai phía một quả đồi. Từ $C$ đo được $CA=200$ m, $CB=250$ m, $\widehat{ACB}=65^\circ$. Tính $AB$ (làm tròn đến hàng đơn vị).</p>
+   <p class="hint"><b>Dùng:</b> Định lí côsin $c^2=a^2+b^2-2ab\cos C$</p><div class="sol frag" data-f="2">$AB^2=200^2+250^2-2\cdot200\cdot250\cos65^\circ\approx60\,238$ ⇒ $AB\approx245{,}4$.<span class="r">AB ≈ 245 m</span></div></div>
+ </div>
+ <div class="actions rv" style="--i:4"><button class="btn" data-timer="300">Bấm giờ 5 phút</button><button class="btn y" data-pick>Gọi một bạn</button></div>
+</section>
+
+<!-- ============ DẠNG 3 ============ -->
+<section class="slide" data-part="Dạng 3" data-title="Dạng 3 — Tổng hợp lực">
+ <div class="divider"><div><div class="big rv">03</div><h1 class="rv" style="--i:1">Tổng hợp lực</h1>
+  <div class="sub rv" style="--i:2"><div><b>Công thức chính</b>$|\vec F_1+\vec F_2|^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$</div><div><b>α</b>là góc giữa hai lực</div></div></div>
+  <div class="box o divart rv" style="--i:2"><svg class="ill" width="380" height="380" viewBox="0 0 120 120" aria-hidden="true">
+   <path d="M18 96 L76 96 L104 40 L46 40z" fill="#FDF7E3"/>
+   <path d="M18 96 H70" stroke="#4E9A6B" stroke-width="8" stroke-linecap="round"/><path d="M82 96 l-16 9 v-18z" fill="#4E9A6B"/>
+   <path d="M18 96 L42 48" stroke="#4A93D6" stroke-width="8" stroke-linecap="round"/><path d="M47 38 l-1 19 -15 -8z" fill="#4A93D6"/>
+   <path d="M18 96 L94 46" stroke="#18201B" stroke-width="8" stroke-linecap="round"/><path d="M104 40 l-8 17 -10 -14z" fill="#18201B"/>
+   <circle cx="18" cy="96" r="8" fill="#EE7D45"/></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 3" data-title="Đề 05 · III.3 — Kéo thuyền">
+ <div class="prob">
+  <div><span class="tag rv">Đề 05 · Phần III · Câu 3</span><h2 class="rv" style="--i:1">Hai người kéo thuyền</h2>
+   <div class="box de rv" style="--i:2"><p>$|\vec F_1|=|\vec F_2|=100$ N, góc giữa hai lực là $45^\circ$. Tính độ lớn hợp lực $\vec F_1+\vec F_2$ (làm tròn đến hàng đơn vị).</p></div>
+   <div class="fig rv" style="--i:3"><svg width="400" height="270" viewBox="0 0 230 155" aria-label="Hình bình hành lực, góc 45 độ">
+    <polygon points="20,135 140,135 205,50 85,50" fill="#FDF7E3"/>
+    <polyline points="140,135 205,50 85,50" fill="none" stroke="#AEB8B3" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="20" y1="135" x2="130" y2="135" stroke="#4E9A6B" stroke-width="5" stroke-linecap="round"/><path d="M142 135 l-14 8 v-16z" fill="#4E9A6B"/>
+    <line x1="20" y1="135" x2="78" y2="57" stroke="#4A93D6" stroke-width="5" stroke-linecap="round"/><path d="M85 48 l-2 16 -12 -8z" fill="#4A93D6"/>
+    <line x1="20" y1="135" x2="194" y2="57" stroke="#18201B" stroke-width="5" stroke-linecap="round"/><path d="M206 51 l-9 13 -6 -14z" fill="#18201B"/>
+    <path d="M58 135 A38 38 0 0 0 47 108" fill="none" stroke="#EE7D45" stroke-width="3"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16"><text x="100" y="153" fill="#3A7A52">F₁</text><text x="40" y="74" fill="#3576B4">F₂</text><text x="150" y="44" fill="#18201B">F₁+F₂</text><text x="62" y="126" fill="#C9612F" font-size="14">45°</text></g></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Quy tắc hình bình hành:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">hợp lực $\vec F_1+\vec F_2$ là đường chéo hình bình hành dựng trên hai lực</span></p><p class="ri"><b>Độ lớn hợp lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$|\vec F_1+\vec F_2|^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$, $\alpha$ là góc giữa hai lực</span></p><p class="ri"><b>$\cos45^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$=\tfrac{\sqrt2}{2}$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>$|\vec F_1+\vec F_2|^2=100^2+100^2+2\cdot100\cdot100\cos45^\circ$<span class="why">Thay $F_1=F_2=100$, $\alpha=45^\circ$ vào công thức.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$=20\,000+10\,000\sqrt2\approx34\,142$ ⇒ $|\vec F_1+\vec F_2|\approx184{,}8$ N<span class="why">Lấy căn bậc hai, rồi làm tròn đến hàng đơn vị.</span></div></div>
+   <div class="ans frag" data-f="6"><small>ĐÁP SỐ</small>≈ 185 N</div>
+   <div class="warn frag" data-f="7"><b>Lỗi hay gặp:</b> dùng dấu "−" như định lí côsin. $45^\circ$ là góc <i>giữa hai lực</i>; trong tam giác lực, góc là $135^\circ$ nên côsin đổi dấu thành "+".</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 3" data-title="Đề 04 · III.2 — Ba lực 120°">
+ <div class="prob">
+  <div><span class="tag rv">Đề 04 · Phần III · Câu 2</span><h2 class="rv" style="--i:1">Ba lực đôi một hợp góc 120°</h2>
+   <div class="box de rv" style="--i:2"><p>$F_1=F_2=F_3=30$ N, đồng quy, cùng nằm trong một mặt phẳng, từng đôi một hợp với nhau góc $120^\circ$. Hợp lực có độ lớn bao nhiêu?</p></div>
+   <div class="fig rv" style="--i:3"><svg width="340" height="250" viewBox="0 0 220 160" aria-label="Ba lực đôi một hợp góc 120 độ">
+    <line x1="110" y1="95" x2="110" y2="30" stroke="#4E9A6B" stroke-width="5" stroke-linecap="round"/><path d="M110 18 l8 15 h-16z" fill="#4E9A6B"/>
+    <line x1="110" y1="95" x2="54" y2="127" stroke="#4A93D6" stroke-width="5" stroke-linecap="round"/><path d="M43 134 l9 -14 7 13z" fill="#4A93D6"/>
+    <line x1="110" y1="95" x2="166" y2="127" stroke="#EE7D45" stroke-width="5" stroke-linecap="round"/><path d="M177 134 l-16 1 7 -13z" fill="#EE7D45"/>
+    <circle cx="110" cy="95" r="7" fill="#18201B"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16"><text x="118" y="30" fill="#3A7A52">F₁</text><text x="22" y="128" fill="#3576B4">F₂</text><text x="182" y="128" fill="#C9612F">F₃</text></g>
+    <g font-family="League Spartan,sans-serif" font-weight="700" font-size="13" fill="#56605A"><text x="70" y="80">120°</text><text x="124" y="80">120°</text><text x="96" y="136">120°</text></g></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Độ lớn tổng hai lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$|\vec F_2+\vec F_3|^2=F_2^2+F_3^2+2F_2F_3\cos\alpha$</span></p><p class="ri"><b>$\cos120^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$=-\tfrac12$</span></p><p class="ri"><b>Hai vectơ đối nhau:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$\vec a+(-\vec a)=\vec 0$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>$|\vec F_2+\vec F_3|^2=30^2+30^2+2\cdot30\cdot30\cdot\left(-\tfrac12\right)=900$ ⇒ $|\vec F_2+\vec F_3|=30$ N<span class="why">Cộng trước hai lực $\vec F_2,\vec F_3$ bằng công thức hình bình hành.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>Hình bình hành là hình thoi ⇒ $\vec F_2+\vec F_3$ nằm trên phân giác, <b>ngược hướng</b> $\vec F_1$ ⇒ $\vec F_2+\vec F_3=-\vec F_1$<span class="why">Vì sao: đường chéo hình thoi chia đôi góc $120^\circ$, còn $\vec F_1$ ở phía đối diện.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n">3</span><div>$\vec F_1+\vec F_2+\vec F_3=\vec F_1+(-\vec F_1)=\vec 0$<span class="why">Hai vectơ ngược nhau cộng lại bằng $\vec 0$.</span></div></div>
+   <div class="ans frag" data-f="7"><small>ĐÁP SỐ</small>0 N</div>
+   <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> cộng độ lớn $30+30+30=90$. Lực là vectơ, phải cộng theo hướng.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 3" data-title="Đề 04 · IV.1b — Lực vuông góc">
+ <div class="prob">
+  <div><span class="tag rv">Đề 04 · Phần IV · Câu 1b</span><h2 class="rv" style="--i:1">Hai lực vuông góc</h2>
+   <div class="box de rv" style="--i:2"><p>Hai người kéo thuyền vào bờ, $|\vec F_1|=300$ N, $|\vec F_2|=400$ N, phương hai lực vuông góc. Tính độ lớn $\vec F_1+\vec F_2$.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="330" height="250" viewBox="0 0 200 150" aria-label="Hai lực vuông góc">
+    <rect x="20" y="40" width="150" height="90" fill="#FDF7E3"/>
+    <polyline points="170,130 170,40 20,40" fill="none" stroke="#AEB8B3" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="20" y1="130" x2="158" y2="130" stroke="#4E9A6B" stroke-width="5" stroke-linecap="round"/><path d="M172 130 l-14 8 v-16z" fill="#4E9A6B"/>
+    <line x1="20" y1="130" x2="20" y2="52" stroke="#4A93D6" stroke-width="5" stroke-linecap="round"/><path d="M20 38 l8 15 h-16z" fill="#4A93D6"/>
+    <line x1="20" y1="130" x2="160" y2="46" stroke="#18201B" stroke-width="5" stroke-linecap="round"/><path d="M172 39 l-8 14 -7 -12z" fill="#18201B"/>
+    <rect x="20" y="116" width="14" height="14" fill="none" stroke="#C9612F" stroke-width="2"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="15"><text x="80" y="148" fill="#3A7A52">400 N</text><text x="26" y="62" fill="#3576B4">300 N</text><text x="92" y="76" fill="#18201B">?</text></g></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Độ lớn hợp lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$|\vec F_1+\vec F_2|^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$</span></p><p class="ri"><b>Khi hai lực vuông góc:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\cos90^\circ=0$ ⇒ $|\vec F_1+\vec F_2|=\sqrt{F_1^2+F_2^2}$ (định lí Pitago)</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="3"><span class="n">1</span><div>Hai lực vuông góc ⇒ hình bình hành lực là <b>hình chữ nhật</b>, hợp lực là đường chéo.<span class="why">Quy tắc hình bình hành với góc $90^\circ$.</span></div></div>
+   <div class="st frag" data-f="4"><span class="n">2</span><div>$|\vec F_1+\vec F_2|=\sqrt{300^2+400^2}=\sqrt{250\,000}$<span class="why">Định lí Pitago trong tam giác vuông có hai cạnh góc vuông 300 và 400.</span></div></div>
+   <div class="ans frag" data-f="5"><small>ĐÁP SỐ</small>500 N</div>
+   <div class="warn frag" data-f="6"><b>Lỗi hay gặp:</b> viết $300+400=700$ N; bài tự luận thiếu câu giải thích vì sao dùng Pitago.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 3" data-title="Luyện tập dạng 3">
+ <div class="kicker rv"><span class="pill" style="background:var(--pd)">Luyện tập</span>Dạng 3 · Tổng hợp lực</div><h2 class="rv" style="--i:1">Tự làm, rồi đối chiếu</h2>
+ <div class="prac c3">
+  <div class="box p rv" style="--i:2"><span class="tag p">Tương tự 3.1</span><p style="margin-top:14px">$|\vec F_1|=|\vec F_2|=120$ N, góc giữa hai lực là $60^\circ$. Tính độ lớn hợp lực (làm tròn đến hàng đơn vị).</p>
+   <p class="hint"><b>Dùng:</b> $|\vec F_1+\vec F_2|^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$</p><div class="sol frag" data-f="1">$|\vec F|^2=3\cdot120^2$ ⇒ $|\vec F|=120\sqrt3\approx207{,}8$<span class="r">≈ 208 N</span></div></div>
+  <div class="box p rv" style="--i:3"><span class="tag p">Tương tự 3.2</span><p style="margin-top:14px">Vật đứng yên dưới tác dụng của $\vec F_1,\vec F_2,\vec F_3$. Biết $|\vec F_1|=|\vec F_2|=40$ N, góc giữa chúng $120^\circ$. Tính $|\vec F_3|$.</p>
+   <p class="hint"><b>Dùng:</b> Vật đứng yên ⇒ tổng ba lực $=\vec 0$ ⇒ $\vec F_3=-(\vec F_1+\vec F_2)$</p><div class="sol frag" data-f="2">$\vec F_3=-(\vec F_1+\vec F_2)$, $|\vec F_1+\vec F_2|^2=40^2$<span class="r">|F₃| = 40 N</span></div></div>
+  <div class="box p rv" style="--i:4"><span class="tag p">Tương tự 3.3</span><p style="margin-top:14px">Hai xe kéo một khúc gỗ bằng hai dây cáp vuông góc, lực kéo 240 N và 70 N. Tính độ lớn hợp lực.</p>
+   <p class="hint"><b>Dùng:</b> Vuông góc ⇒ Pitago $\sqrt{F_1^2+F_2^2}$</p><div class="sol frag" data-f="3">$\sqrt{240^2+70^2}=\sqrt{62\,500}$<span class="r">250 N</span></div></div>
+ </div>
+ <div class="actions rv" style="--i:5"><button class="btn" data-timer="300">Bấm giờ 5 phút</button><button class="btn y" data-pick>Gọi một bạn</button></div>
+</section>
+
+<!-- ============ DẠNG 4 ============ -->
+<section class="slide" data-part="Dạng 4" data-title="Dạng 4 — Toạ độ vectơ">
+ <div class="divider"><div><div class="big rv">04</div><h1 class="rv" style="--i:1">Toạ độ vectơ<br>và toạ độ điểm</h1>
+  <div class="sub rv" style="--i:2"><div><b>Vectơ</b>$\vec{AB}=(x_B-x_A;\,y_B-y_A)$</div><div><b>Sau t giờ</b>vị trí đầu $+\,t\cdot\vec v$</div><div><b>Hình bình hành ABCD</b>$\vec{AB}=\vec{DC}$</div></div></div>
+  <div class="box b divart rv" style="--i:2"><svg class="ill" width="380" height="380" viewBox="0 0 120 120" aria-hidden="true">
+   <g stroke="#C7E0F6" stroke-width="1.5"><path d="M10 30 H110 M10 50 H110 M10 70 H110 M10 90 H110 M30 10 V110 M50 10 V110 M70 10 V110 M90 10 V110"/></g>
+   <path d="M10 100 H110 M20 110 V10" stroke="#18201B" stroke-width="4" stroke-linecap="round"/>
+   <path d="M40 80 L82 38" stroke="#4A93D6" stroke-width="7" stroke-linecap="round"/><path d="M92 28 l-5 20 -15 -15z" fill="#4A93D6"/>
+   <circle cx="40" cy="80" r="7" fill="#EE7D45"/><circle cx="92" cy="28" r="7" fill="#4E9A6B"/></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 4" data-title="Đề 05 · III.4 — Ô tô chuyển động">
+ <div class="prob">
+  <div><span class="tag rv">Đề 05 · Phần III · Câu 4</span><h2 class="rv" style="--i:1">Ô tô gặp sự cố sau 2 giờ</h2>
+   <div class="box de rv" style="--i:2"><p>Ô tô xuất phát từ $O(0;0)$, chuyển động thẳng đều với $\vec v=(20;35)$ (km/h). Sau 2 giờ xe gặp sự cố tại $A(x_0;y_0)$. Tính $P=2x_0+y_0$.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="300" height="250" viewBox="0 0 180 150" aria-label="Ô tô đi từ O đến A">
+    <path d="M14 136 H170 M20 142 V10" stroke="#18201B" stroke-width="3" stroke-linecap="round"/>
+    <line x1="20" y1="136" x2="60" y2="66" stroke="#4A93D6" stroke-width="5" stroke-linecap="round"/><path d="M66 56 l0 17 -13 -7z" fill="#4A93D6"/>
+    <line x1="66" y1="56" x2="102" y2="-4" stroke="#AEB8B3" stroke-width="3" stroke-dasharray="5 4" transform="translate(0 0)"/>
+    <circle cx="20" cy="136" r="6" fill="#18201B"/><circle cx="100" cy="0" r="0"/>
+    <circle cx="96" cy="12" r="8" fill="#EE7D45"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="15"><text x="4" y="150" fill="#18201B">O</text><text x="108" y="18" fill="#C9612F">A</text><text x="48" y="104" fill="#3576B4">v</text><text x="110" y="70" fill="#56605A" font-size="13">sau 2 giờ</text></g></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Chuyển động thẳng đều:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">vị trí sau $t$ giờ = vị trí đầu $+\,t\cdot\vec v$</span></p><p class="ri"><b>Nhân số với vectơ:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$k\cdot(x;y)=(kx;\,ky)$ — nhân vào cả hai toạ độ</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="3"><span class="n">1</span><div>$\vec{OA}=2\vec v=2\cdot(20;35)=(40;70)$ ⇒ $A(40;70)$<span class="why">Xuất phát từ $O(0;0)$, đi $t=2$ giờ: nhân vectơ vận tốc với 2.</span></div></div>
+   <div class="st frag" data-f="4"><span class="n">2</span><div>$P=2x_0+y_0=2\cdot40+70$<span class="why">Thay $x_0=40$, $y_0=70$ vào biểu thức đề cho.</span></div></div>
+   <div class="ans frag" data-f="5"><small>ĐÁP SỐ</small>P = 150</div>
+   <div class="warn frag" data-f="6"><b>Lỗi hay gặp:</b> chỉ nhân một toạ độ với 2; tính $x_0+y_0$ mà quên hệ số 2.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 4" data-title="Đề 04 · III.3 — BM ngắn nhất">
+ <div class="prob">
+  <div><span class="tag rv">Đề 04 · Phần III · Câu 3</span><h2 class="rv" style="--i:1">Điểm M để BM ngắn nhất</h2>
+   <div class="box de rv" style="--i:2"><p>Tam giác $ABC$: $A(1;1)$, $B(1;3)$, $C(2;7)$. Tìm toạ độ $M$ trên cạnh $AC$ sao cho $BM$ ngắn nhất.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="300" height="260" viewBox="0 0 190 165" aria-label="M là chân đường vuông góc từ B xuống AC">
+    <polygon points="30,150 160,20 30,90" fill="#E7F1FB" stroke="#18201B" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="30" y1="90" x2="66" y2="114" stroke="#EE7D45" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="66" cy="114" r="6" fill="#EE7D45"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#18201B"><text x="14" y="160">A</text><text x="12" y="92">B</text><text x="164" y="22">C</text></g>
+    <text x="74" y="130" font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#C9612F">M</text>
+    <text x="96" y="104" font-family="League Spartan,sans-serif" font-weight="700" font-size="13" fill="#56605A">BM ⊥ AC</text></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Đoạn ngắn nhất:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">từ một điểm đến một đường thẳng là đoạn vuông góc</span></p><p class="ri"><b>$M$ nằm trên $AC$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\vec{AM}=t\cdot\vec{AC}$; $M$ thuộc cạnh khi $0\le t\le1$</span></p><p class="ri"><b>Hai vectơ vuông góc:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">tích vô hướng bằng 0: $(x;y)\cdot(x';y')=xx'+yy'=0$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>$BM$ ngắn nhất ⇔ $BM\perp AC$<span class="why">Áp dụng: đoạn vuông góc là đoạn ngắn nhất.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$\vec{AC}=(1;6)$ ⇒ $M(1+t;\,1+6t)$, $\vec{BM}=(t;\,6t-2)$<span class="why">Viết $M$ theo $t$ vì $M$ nằm trên $AC$; toạ độ vectơ = cuối − đầu.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n">3</span><div>$\vec{BM}\cdot\vec{AC}=t\cdot1+(6t-2)\cdot6=37t-12=0$ ⇒ $t=\tfrac{12}{37}$<span class="why">Tích vô hướng bằng 0; $t\in[0;1]$ nên $M$ thuộc cạnh.</span></div></div>
+   <div class="ans frag" data-f="7"><small>ĐÁP SỐ</small>$M\left(\tfrac{49}{37};\tfrac{109}{37}\right)$ ≈ (1,32; 2,95)</div>
+   <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> chọn $M$ là trung điểm $AC$; quên kiểm tra $t\in[0;1]$.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 4" data-title="Đề 05 · IV.1 — Tìm vectơ, tìm điểm">
+ <div class="prob">
+  <div><span class="tag rv">Đề 05 · Phần IV · Câu 1 · 1,5 điểm</span><h2 class="rv" style="--i:1">Tìm vectơ, tìm điểm</h2>
+   <div class="box de rv" style="--i:2"><p>Cho $A(3;-2)$, $B(0;2)$, $C(-1;2)$.</p><p>a) Tìm toạ độ $\vec u=\vec{AB}-2\vec{BC}$.</p><p>b) Tìm $M$ sao cho $2\vec{MA}-\vec{MC}=\vec{AB}-2\vec{BC}$.</p></div>
+   <div class="box y de rv" style="--i:3"><p><b>Mẹo:</b> vế phải câu b) chính là $\vec u$ ở câu a).</p></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Toạ độ vectơ:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$\vec{AB}=(x_B-x_A;\ y_B-y_A)$ — điểm cuối trừ điểm đầu</span></p><p class="ri"><b>Cộng, trừ, nhân số:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">làm riêng từng toạ độ, ví dụ $k(x;y)=(kx;ky)$</span></p><p class="ri"><b>Hai vectơ bằng nhau:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">hoành độ bằng nhau <b>và</b> tung độ bằng nhau</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">a</span><div>$\vec{AB}=(-3;4)$, $\vec{BC}=(-1;0)$ ⇒ $\vec u=(-3-2\cdot(-1);\ 4-2\cdot0)=(-1;4)$<span class="why">Cuối trừ đầu, rồi nhân $\vec{BC}$ với 2 và trừ từng toạ độ.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">b</span><div>$M(x;y)$: $\vec{MA}=(3-x;\,-2-y)$, $\vec{MC}=(-1-x;\,2-y)$<span class="why">Điểm đầu là $M$, nên lấy toạ độ $A$ (hoặc $C$) trừ toạ độ $M$.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n"></span><div>$2\vec{MA}-\vec{MC}=(7-x;\,-6-y)=(-1;4)$ ⇒ $x=8,\ y=-10$<span class="why">Hai vectơ bằng nhau ⇒ cho từng toạ độ bằng nhau.</span></div></div>
+   <div class="ans frag" data-f="7"><small>ĐÁP SỐ</small>u = (−1; 4) · M(8; −10)</div>
+   <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> viết $\vec{MA}=(x-3;\,y+2)$ (ngược chiều); sai dấu khi khai triển $-\vec{MC}$.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 4" data-title="Đề 04 · IV.2 — Hình bình hành">
+ <div class="prob">
+  <div><span class="tag rv">Đề 04 · Phần IV · Câu 2</span><h2 class="rv" style="--i:1">Vectơ và hình bình hành</h2>
+   <div class="box de rv" style="--i:2"><p>Tam giác $ABC$: $A(-1;1)$, $B(0;5)$, $C(2;3)$.</p><p>a) Tìm toạ độ $\vec u=\vec{AB}-2\vec{AC}$.</p><p>b) Tìm $D$ sao cho $ABCD$ là hình bình hành.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="330" height="200" viewBox="0 0 220 130" aria-label="Thứ tự đỉnh hình bình hành ABCD">
+    <polygon points="30,110 70,20 190,20 150,110" fill="#E7F3EA" stroke="#18201B" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="30" y1="110" x2="62" y2="38" stroke="#4E9A6B" stroke-width="5" stroke-linecap="round"/><path d="M70 20 l2 18 -14 -6z" fill="#4E9A6B"/>
+    <line x1="150" y1="110" x2="182" y2="38" stroke="#4E9A6B" stroke-width="5" stroke-linecap="round"/><path d="M190 20 l2 18 -14 -6z" fill="#4E9A6B"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#18201B"><text x="14" y="124">A</text><text x="58" y="14">B</text><text x="194" y="14">C</text><text x="152" y="128">D</text></g>
+    <text x="84" y="76" font-family="League Spartan,sans-serif" font-weight="700" font-size="14" fill="#3A7A52">AB = DC</text></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Toạ độ vectơ:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$\vec{AB}=(x_B-x_A;\ y_B-y_A)$ — điểm cuối trừ điểm đầu</span></p><p class="ri"><b>Hình bình hành $ABCD$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\vec{AB}=\vec{DC}$ (đi đúng thứ tự đỉnh $A\to B\to C\to D$)</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="3"><span class="n">a</span><div>$\vec{AB}=(1;4)$, $\vec{AC}=(3;2)$ ⇒ $\vec u=(1-2\cdot3;\ 4-2\cdot2)=(-5;0)$<span class="why">Cuối trừ đầu, rồi trừ từng toạ độ.</span></div></div>
+   <div class="st frag" data-f="4"><span class="n">b</span><div>$D(x;y)$: $\vec{DC}=(2-x;\,3-y)=\vec{AB}=(1;4)$ ⇒ $x=1,\ y=-1$<span class="why">Điều kiện hình bình hành $\vec{AB}=\vec{DC}$, cho từng toạ độ bằng nhau.</span></div></div>
+   <div class="ans frag" data-f="5"><small>ĐÁP SỐ</small>u = (−5; 0) · D(1; −1)</div>
+   <div class="warn frag" data-f="6"><b>Lỗi hay gặp:</b> viết $\vec{AB}=\vec{CD}$ (sai thứ tự đỉnh) nên ra $D(3;7)$ — khi đó $ABDC$ mới là hình bình hành.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 4" data-title="Luyện tập dạng 4 (trả lời ngắn)">
+ <div class="kicker rv"><span class="pill" style="background:var(--pd)">Luyện tập</span>Dạng 4 · Trả lời ngắn</div><h2 class="rv" style="--i:1">Tự làm, rồi đối chiếu</h2>
+ <div class="prac c2">
+  <div class="box p rv" style="--i:2"><span class="tag p">Tương tự 4.1</span><p style="margin-top:14px">Một con tàu xuất phát tại $A(1;2)$, chuyển động thẳng đều với $\vec v=(15;-10)$ (km/h). Sau 3 giờ tàu đến $B(x_0;y_0)$. Tính $P=x_0+2y_0$.</p>
+   <p class="hint"><b>Dùng:</b> Vị trí sau $t$ giờ = vị trí đầu $+\,t\cdot\vec v$</p><div class="sol frag" data-f="1">$B=A+3\vec v=(46;-28)$ ⇒ $P=46-56$<span class="r">P = −10</span></div></div>
+  <div class="box p rv" style="--i:3"><span class="tag p">Tương tự 4.2</span><p style="margin-top:14px">Cho $A(1;2)$, $B(4;0)$, $C(5;4)$. Điểm $M(a;b)$ thuộc cạnh $AC$ sao cho $BM$ ngắn nhất. Tính $a+b$.</p>
+   <p class="hint"><b>Dùng:</b> $\vec{AM}=t\vec{AC}$; vuông góc ⇔ tích vô hướng $=0$</p><div class="sol frag" data-f="2">$M(1+4t;\,2+2t)$, $\vec{BM}\cdot\vec{AC}=20t-8=0$ ⇒ $t=0{,}4$ ⇒ $M(2{,}6;\,2{,}8)$<span class="r">a + b = 5,4</span></div></div>
+ </div>
+ <div class="actions rv" style="--i:4"><button class="btn" data-timer="300">Bấm giờ 5 phút</button><button class="btn y" data-pick>Gọi một bạn</button></div>
+</section>
+
+<section class="slide" data-part="Dạng 4" data-title="Luyện tập dạng 4 (tự luận)">
+ <div class="kicker rv"><span class="pill" style="background:var(--pd)">Luyện tập</span>Dạng 4 · Tự luận</div><h2 class="rv" style="--i:1">Tương tự 4.3 — gộp cả hai bài tự luận</h2>
+ <div class="prac c2">
+  <div class="box p rv" style="--i:2"><span class="tag p">Đề bài</span><p style="margin-top:14px">Cho $A(2;1)$, $B(-1;3)$, $C(4;-2)$.</p><p>a) Tìm toạ độ $\vec u=\vec{AB}-2\vec{BC}$.</p><p>b) Tìm $M$ sao cho $2\vec{MA}-\vec{MC}=\vec u$.</p><p>c) Tìm $D$ để $ABCD$ là hình bình hành.</p><p class="hint"><b>Dùng:</b> cuối trừ đầu; hai vectơ bằng nhau ⇔ từng toạ độ bằng nhau; hình bình hành ⇔ $\vec{AB}=\vec{DC}$</p>
+   <div class="actions"><button class="btn w" data-timer="420">Bấm giờ 7 phút</button><button class="btn y" data-pick>Gọi một bạn</button></div></div>
+  <div class="col" style="display:flex;flex-direction:column;gap:14px">
+   <div class="st frag" data-f="1" style="background:var(--gt)"><span class="n">a</span><div>$\vec{AB}=(-3;2)$, $\vec{BC}=(5;-5)$ ⇒ $\vec u=(-13;12)$</div></div>
+   <div class="st frag" data-f="2" style="background:var(--gt)"><span class="n">b</span><div>$2\vec{MA}-\vec{MC}=(-x;\,4-y)=(-13;12)$ ⇒ $M(13;-8)$</div></div>
+   <div class="st frag" data-f="3" style="background:var(--gt)"><span class="n">c</span><div>$\vec{DC}=\vec{AB}$ ⇒ $D=(4+3;\,-2-2)=(7;-4)$</div></div>
+   <div class="ans frag" data-f="4"><small>ĐÁP SỐ</small>u = (−13; 12) · M(13; −8) · D(7; −4)</div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ DẠNG 5 ============ -->
+<section class="slide" data-part="Dạng 5" data-title="Dạng 5 — Phân tích vectơ">
+ <div class="divider"><div><div class="big rv">05</div><h1 class="rv" style="--i:1">Phân tích vectơ,<br>tích vô hướng</h1>
+  <div class="sub rv" style="--i:2"><div><b>Bước 1</b>Chọn hai vectơ cơ sở</div><div><b>Bước 2</b>Đưa mọi vectơ về hai vectơ đó</div><div><b>Tích vô hướng</b>$\vec a\cdot\vec b=|\vec a||\vec b|\cos(\vec a,\vec b)$</div></div></div>
+  <div class="box p divart rv" style="--i:2"><svg class="ill" width="380" height="380" viewBox="0 0 120 120" aria-hidden="true">
+   <path d="M14 92 L82 92 L106 32 L38 32z" fill="#FFFFFF"/>
+   <path d="M14 92 H72" stroke="#4E9A6B" stroke-width="8" stroke-linecap="round"/><path d="M84 92 l-15 9 v-18z" fill="#4E9A6B"/>
+   <path d="M14 92 L33 44" stroke="#4A93D6" stroke-width="8" stroke-linecap="round"/><path d="M38 32 l3 18 -16 -6z" fill="#4A93D6"/>
+   <path d="M14 92 L64 62" stroke="#EA7486" stroke-width="8" stroke-linecap="round"/><path d="M75 56 l-8 15 -9 -14z" fill="#C85567"/>
+   <circle cx="14" cy="92" r="8" fill="#18201B"/></svg></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 5" data-title="Đề 04 · IV.1a — Biểu thị vectơ">
+ <div class="prob">
+  <div><span class="tag rv">Đề 04 · Phần IV · Câu 1a</span><h2 class="rv" style="--i:1">Biểu thị theo AB và AC</h2>
+   <div class="box de rv" style="--i:2"><p>Tam giác $ABC$: $M$ là trung điểm $BC$, $I$ là trung điểm $AM$, $K$ thuộc cạnh $AC$ với $AK=\tfrac13AC$. Biểu thị $\vec{AI}$, $\vec{BK}$ theo $\vec{AB}$ và $\vec{AC}$.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="340" height="250" viewBox="0 0 220 160" aria-label="Tam giác ABC với M, I, K">
+    <polygon points="70,15 15,145 205,145" fill="#FCE9EC" stroke="#18201B" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="70" y1="15" x2="110" y2="145" stroke="#4A93D6" stroke-width="3"/>
+    <line x1="15" y1="145" x2="115" y2="58" stroke="#EE7D45" stroke-width="3"/>
+    <circle cx="110" cy="145" r="5" fill="#18201B"/><circle cx="90" cy="80" r="5" fill="#4A93D6"/><circle cx="115" cy="58" r="5" fill="#EE7D45"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#18201B"><text x="62" y="12">A</text><text x="0" y="156">B</text><text x="208" y="156">C</text><text x="104" y="160">M</text></g>
+    <text x="96" y="78" font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#3576B4">I</text>
+    <text x="120" y="54" font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#C9612F">K</text></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Trung điểm:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$M$ là trung điểm $BC$ ⇒ $\vec{AM}=\tfrac12(\vec{AB}+\vec{AC})$</span></p><p class="ri"><b>Quy tắc hiệu:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\vec{BK}=\vec{AK}-\vec{AB}$ (cùng điểm đầu, cuối trừ đầu)</span></p><p class="ri"><b>$K$ trên $AC$, $AK=\tfrac13AC$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$\vec{AK}=\tfrac13\vec{AC}$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="4"><span class="n">1</span><div>$\vec{AM}=\tfrac12(\vec{AB}+\vec{AC})$<span class="why">Công thức trung điểm cho $M$.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$\vec{AI}=\tfrac12\vec{AM}=\tfrac14\vec{AB}+\tfrac14\vec{AC}$<span class="why">$I$ là trung điểm $AM$ nên $\vec{AI}$ bằng nửa $\vec{AM}$.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n">3</span><div>$\vec{BK}=\vec{AK}-\vec{AB}=\tfrac13\vec{AC}-\vec{AB}$<span class="why">Quy tắc hiệu với điểm đầu chung là $A$.</span></div></div>
+   <div class="ans frag" data-f="7" style="font-size:26px"><small>ĐÁP SỐ</small>$\vec{AI}=\tfrac14\vec{AB}+\tfrac14\vec{AC}$ · $\vec{BK}=-\vec{AB}+\tfrac13\vec{AC}$</div>
+   <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> viết $\vec{BK}=\vec{AB}-\vec{AK}$ (trừ ngược); quên nhân $\tfrac12$ hai lần.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 5" data-title="Đề 05 · IV.2 — Hình bình hành, trọng tâm">
+ <div class="prob">
+  <div><span class="tag rv">Đề 05 · Phần IV · Câu 2 · 1,5 điểm</span><h2 class="rv" style="--i:1">Hình bình hành và trọng tâm</h2>
+   <div class="box de rv" style="--i:2;font-size:22px"><p>$ABCD$ là hình bình hành: $AB=a$, $AD=a\sqrt2$, $\widehat{BAD}=120^\circ$.</p><p>a) Tính $\vec{AB}\cdot\vec{AD}$.</p><p>b) $M\in AB$, $N\in CD$: $AM=\tfrac12AB$, $CN=\tfrac13CD$; $G$ là trọng tâm $\triangle BMN$. Chứng minh $\vec{AG}=-\tfrac13\vec{DB}+\tfrac{19}{18}\vec{DC}$.</p></div>
+   <div class="fig rv" style="--i:3"><svg width="340" height="230" viewBox="0 0 240 160" aria-label="Hình bình hành ABCD với M, N, G">
+    <polygon points="90,145 205,145 155,35 40,35" fill="#F1F1F0" stroke="#18201B" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="205,145 147.5,145 116.7,35" fill="#E7F1FB" stroke="#4A93D6" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="90" y1="145" x2="156.4" y2="108.3" stroke="#EE7D45" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="156.4" cy="108.3" r="6" fill="#EE7D45"/>
+    <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#18201B"><text x="80" y="160">A</text><text x="208" y="160">B</text><text x="158" y="28">C</text><text x="24" y="30">D</text><text x="141" y="160">M</text><text x="110" y="28">N</text></g>
+    <text x="163" y="106" font-family="League Spartan,sans-serif" font-weight="800" font-size="16" fill="#C9612F">G</text></svg></div>
+  </div>
+  <div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Tích vô hướng:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$\vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cdot\cos(\vec a,\vec b)$; $\cos120^\circ=-\tfrac12$</span></p><p class="ri"><b>Trọng tâm $G$ của $\triangle BMN$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\vec{AG}=\tfrac13(\vec{AB}+\vec{AM}+\vec{AN})$</span></p><p class="ri"><b>Quy tắc ba điểm:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$\vec{AN}=\vec{AC}+\vec{CN}$</span></p><p class="ri"><b>Hình bình hành:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="4">$\vec{AC}=\vec{AB}+\vec{AD}$, $\vec{DC}=\vec{AB}$</span></p></div>
+   <div class="steps">
+   <div class="st frag" data-f="5"><span class="n">a</span><div>$\vec{AB}\cdot\vec{AD}=a\cdot a\sqrt2\cdot\cos120^\circ=-\dfrac{a^2\sqrt2}{2}$<span class="why">Công thức tích vô hướng, góc giữa hai vectơ là $\widehat{BAD}$.</span></div></div>
+   <div class="st frag" data-f="6"><span class="n">b</span><div>Đặt $\vec b=\vec{AB}$, $\vec d=\vec{AD}$: $\vec{AM}=\tfrac12\vec b$; $\vec{AN}=(\vec b+\vec d)-\tfrac13\vec b=\tfrac23\vec b+\vec d$<span class="why">Quy tắc ba điểm; $\vec{CN}$ ngược hướng $\vec{AB}$ nên mang dấu trừ.</span></div></div>
+   <div class="st frag" data-f="7"><span class="n"></span><div>$\vec{AG}=\tfrac13\left(\vec b+\tfrac12\vec b+\tfrac23\vec b+\vec d\right)=\tfrac{13}{18}\vec b+\tfrac13\vec d$<span class="why">Công thức trọng tâm.</span></div></div>
+   <div class="st frag" data-f="8"><span class="n"></span><div>Vế phải: $-\tfrac13(\vec b-\vec d)+\tfrac{19}{18}\vec b=\tfrac{13}{18}\vec b+\tfrac13\vec d$ ⇒ đpcm<span class="why">Thay $\vec{DB}=\vec b-\vec d$, $\vec{DC}=\vec b$ rồi so sánh hai vế.</span></div></div>
+   <div class="ans frag" data-f="9" style="font-size:26px"><small>ĐÁP SỐ</small>a) −a²√2⁄2 · b) đã chứng minh</div>
+   <div class="warn frag" data-f="10"><b>Lỗi hay gặp:</b> quên $\cos120^\circ$ âm; viết $\vec{CN}=+\tfrac13\vec b$.</div>
+   </div></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Dạng 5" data-title="Luyện tập dạng 5">
+ <div class="kicker rv"><span class="pill" style="background:var(--pd)">Luyện tập</span>Dạng 5 · Phân tích vectơ</div><h2 class="rv" style="--i:1">Tự làm, rồi đối chiếu</h2>
+ <div class="prac c2">
+  <div class="box p rv" style="--i:2"><span class="tag p">Tương tự 5.1</span><p style="margin-top:14px">Tam giác $ABC$: $M$ là trung điểm $AC$, $E$ là trung điểm $BM$, $F$ thuộc cạnh $BC$ với $BF=\tfrac14BC$. Biểu thị $\vec{AE}$, $\vec{AF}$ theo $\vec{AB}$, $\vec{AC}$.</p>
+   <p class="hint"><b>Dùng:</b> Trung điểm $\vec{AM}=\tfrac12(\vec{AB}+\vec{AC})$; quy tắc ba điểm, quy tắc hiệu</p><div class="sol frag" data-f="1">$\vec{AE}=\tfrac12(\vec{AB}+\vec{AM})$; $\vec{AF}=\vec{AB}+\tfrac14(\vec{AC}-\vec{AB})$<span class="r">$\vec{AE}=\tfrac12\vec{AB}+\tfrac14\vec{AC}$ · $\vec{AF}=\tfrac34\vec{AB}+\tfrac14\vec{AC}$</span></div></div>
+  <div class="box p rv" style="--i:3"><span class="tag p">Tương tự 5.2</span><p style="margin-top:14px">Hình bình hành $ABCD$: $AB=2a$, $AD=a$, $\widehat{BAD}=60^\circ$. a) Tính $\vec{AB}\cdot\vec{AD}$. b) $AM=\tfrac13AB$ ($M\in AB$), $DN=\tfrac12DC$ ($N\in CD$), $G$ trọng tâm $\triangle CMN$. Chứng minh $\vec{AG}=-\tfrac23\vec{DB}+\tfrac{23}{18}\vec{DC}$.</p>
+   <p class="hint"><b>Dùng:</b> $\vec a\cdot\vec b=|\vec a||\vec b|\cos$; trọng tâm $\vec{AG}=\tfrac13(\dots)$</p><div class="sol frag" data-f="2">a) $2a\cdot a\cdot\cos60^\circ=a^2$. b) $\vec{AG}=\tfrac13\left(\tfrac13\vec b+\tfrac12\vec b+\vec d+\vec b+\vec d\right)=\tfrac{11}{18}\vec b+\tfrac23\vec d$; vế phải cũng bằng $\tfrac{11}{18}\vec b+\tfrac23\vec d$.<span class="r">a) a² · b) đúng</span></div></div>
+ </div>
+ <div class="actions rv" style="--i:4"><button class="btn" data-timer="420">Bấm giờ 7 phút</button><button class="btn y" data-pick>Gọi một bạn</button></div>
+</section>
+
+<!-- ============ TỔNG KẾT ============ -->
+<style>
+.key{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:34px}
+.krow{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;background:var(--grey);border-radius:20px;padding:16px 22px;font-size:22px}
+.krow .s{font:800 20px var(--geo)}
+.krow .v{font:800 30px var(--geo);color:#fff;background:var(--g);border-radius:14px;padding:10px 18px 6px;min-width:120px;text-align:center}
+.krow .v.frag{opacity:0}.krow .v.frag.on{opacity:1}
+.recap{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:36px}
+.recap .box{min-height:300px;font-size:22px;line-height:1.45}
+.recap h3{font-size:24px;margin-bottom:14px}
+</style>
+<section class="slide" data-part="Tổng kết" data-title="Bảng đáp án Phần III">
+ <div class="kicker rv">Tổng kết</div><h2 class="rv" style="--i:1">Đáp án Phần III — tự chấm bài của mình</h2>
+ <div class="key rv" style="--i:2">
+  <div class="krow"><span class="s">Đề 05 · 1</span><span>Tổng giá trị bất thường</span><span class="v frag" data-f="1">340</span></div>
+  <div class="krow"><span class="s">Đề 04 · 1</span><span>Khoảng cách $AB$ (m)</span><span class="v frag" data-f="5">157</span></div>
+  <div class="krow"><span class="s">Đề 05 · 2</span><span>Chu vi hồ, tính $a+b$</span><span class="v frag" data-f="2">5</span></div>
+  <div class="krow"><span class="s">Đề 04 · 2</span><span>Hợp lực ba lực (N)</span><span class="v frag" data-f="6">0</span></div>
+  <div class="krow"><span class="s">Đề 05 · 3</span><span>Hợp lực kéo thuyền (N)</span><span class="v frag" data-f="3">185</span></div>
+  <div class="krow"><span class="s">Đề 04 · 3</span><span>Điểm $M$ để $BM$ ngắn nhất</span><span class="v frag" data-f="7" style="font-size:22px">(49/37; 109/37)</span></div>
+  <div class="krow"><span class="s">Đề 05 · 4</span><span>$P=2x_0+y_0$</span><span class="v frag" data-f="4">150</span></div>
+  <div class="krow"><span class="s">Đề 04 · 4</span><span>Trung vị Natri (mg)</span><span class="v frag" data-f="8">180</span></div>
+ </div>
+</section>
+
+<section class="slide" data-part="Tổng kết" data-title="5 điều cần nhớ">
+ <div class="kicker rv">Mang về</div><h2 class="rv" style="--i:1">5 điều cần nhớ trước khi thi</h2>
+ <div class="recap">
+  <div class="box g rv" style="--i:2"><h3>Thống kê</h3>Luôn <b>sắp xếp</b> trước. Bất thường: ngoài $[Q_1-1{,}5\Delta_Q;\ Q_3+1{,}5\Delta_Q]$.</div>
+  <div class="box y rv" style="--i:3"><h3>Sin – côsin</h3>$\dfrac{a}{\sin A}=2R$. Máy tính để chế độ <b>Degree</b>.</div>
+  <div class="box o rv" style="--i:4"><h3>Hợp lực</h3>Dấu <b>"+"</b>: $F_1^2+F_2^2+2F_1F_2\cos\alpha$. Lực vuông góc → Pitago.</div>
+  <div class="box b rv" style="--i:5"><h3>Toạ độ</h3>Điểm cuối trừ điểm đầu. Hình bình hành $ABCD$: $\vec{AB}=\vec{DC}$.</div>
+  <div class="box p rv" style="--i:6"><h3>Vectơ</h3>Chọn 2 vectơ cơ sở, đưa hết về chúng. Góc tù → $\cos$ âm.</div>
+ </div>
+ <div class="actions rv" style="--i:7"><button class="btn y" data-pick>Gọi một bạn nhắc lại</button></div>
+</section>
+
+</div>
+
+<!-- ============ ĐIỀU KHIỂN ============ -->
+<style>
+.toolbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;background:var(--ink);padding:6px;border-radius:16px;z-index:50;transition:opacity .3s,transform .3s}
+.toolbar.hide{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+.toolbar button{width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:#EDEFED;cursor:pointer;display:grid;place-items:center}
+.toolbar button:hover,.toolbar button:focus-visible{background:rgba(255,255,255,.14);outline:none}
+.toolbar svg{width:20px;height:20px}
+.toolbar .sep{width:1px;height:22px;background:rgba(255,255,255,.2);margin:11px 4px}
+.toolbar .cnt{color:#EDEFED;font:700 15px var(--geo);padding:0 10px;display:grid;place-items:center;min-width:64px}
+.scrim{position:fixed;inset:0;background:rgba(24,32,27,.45);display:none;place-items:center;z-index:60;padding:16px}
+.scrim.show{display:grid}
+.modal{background:#fff;border-radius:24px;width:min(720px,96vw);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.mh h3{font-size:22px}
+.xbtn{width:44px;height:44px;border:0;background:var(--grey);border-radius:12px;cursor:pointer;font:700 18px var(--geo)}
+.mb{padding:22px 24px}
+.mbtn{font:700 16px var(--geo);min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--grey);cursor:pointer}
+.mbtn.solid{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row input[type=number]{width:96px;height:44px;border:2px solid var(--grey2);border-radius:12px;padding:0 12px;font:700 18px var(--geo)}
+.stage{margin:18px 0;height:250px;border-radius:24px;background:var(--yt);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stage .pn{font:800 120px/1 var(--geo);letter-spacing:-.03em}
+.stage .pl{font:700 18px var(--geo);color:var(--muted);margin-top:6px}
+.stage.land .pn{animation:land .5s cubic-bezier(.2,.8,.3,1.5)}
+@keyframes land{from{transform:scale(1.4)}to{transform:none}}
+.meta{font-size:15px;color:var(--muted)}
+.tpre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tpre button{font:800 24px var(--geo);height:64px;border:0;border-radius:16px;background:var(--grey);cursor:pointer}
+.timerw{position:fixed;right:18px;top:18px;display:none;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 10px 8px 8px;box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:55}
+.timerw.show{display:flex}
+.timerw svg{width:58px;height:58px;transform:rotate(-90deg)}
+.timerw .t{font:800 34px var(--geo);min-width:92px}
+.timerw button{min-height:44px;border:0;background:var(--grey);border-radius:12px;padding:0 12px;font:700 15px var(--geo);cursor:pointer}
+.timerw.done{background:var(--o);color:#fff}.timerw.done .t{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.35}}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.ovgrid h4{grid-column:1/-1;margin:12px 0 2px;font:800 15px var(--geo);color:var(--gd)}
+.ovgrid button{text-align:left;border:0;background:var(--grey);border-radius:14px;padding:12px 14px;min-height:64px;cursor:pointer;font:600 15px/1.3 var(--head)}
+.ovgrid button b{display:block;font:800 13px var(--geo);color:var(--muted);margin-bottom:4px}
+.ovgrid button.cur{background:var(--y)}
+</style>
+<div class="toolbar" id="toolbar">
+ <button data-act="prev" aria-label="Slide trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+ <span class="cnt" id="cnt">1 / 1</span>
+ <button data-act="next" aria-label="Bước tiếp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+ <span class="sep"></span>
+ <button data-act="pick" aria-label="Gọi ngẫu nhiên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/></svg></button>
+ <button data-act="timer" aria-label="Bấm giờ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></button>
+ <span class="sep"></span>
+ <button data-act="overview" aria-label="Tất cả slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+ <button data-act="full" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div class="timerw" id="timerw">
+ <svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="#E4E5E3" stroke-width="6"/><circle id="tring" cx="29" cy="29" r="24" fill="none" stroke="#F6BE4A" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
+ <span class="t" id="ttext">0:00</span><button id="tpause">Dừng</button><button id="tplus">+30s</button><button id="tclose" aria-label="Tắt đồng hồ">✕</button>
+</div>
+
+<div class="scrim" id="mPick"><div class="modal">
+ <div class="mh"><h3>Gọi ngẫu nhiên theo số thứ tự</h3><button class="xbtn" data-close aria-label="Đóng">✕</button></div>
+ <div class="mb">
+  <div class="row"><label for="size">Sĩ số lớp</label><input type="number" id="size" min="2" max="60" value="40"><label class="row" style="gap:6px"><input type="checkbox" id="norep" checked> Không gọi lại bạn đã gọi</label></div>
+  <div class="stage" id="stage"><div class="pn" id="pn">?</div><div class="pl" id="pl">Bấm Quay hoặc phím Space</div></div>
+  <div class="row" style="justify-content:space-between"><span class="meta" id="pmeta"></span><span class="row"><button class="mbtn" id="preset">Làm lại danh sách</button><button class="mbtn solid" id="spin">Quay</button></span></div>
+ </div>
+</div></div>
+
+<div class="scrim" id="mTimer"><div class="modal">
+ <div class="mh"><h3>Bấm giờ</h3><button class="xbtn" data-close aria-label="Đóng">✕</button></div>
+ <div class="mb"><div class="tpre"><button data-sec="30">0:30</button><button data-sec="60">1:00</button><button data-sec="120">2:00</button><button data-sec="180">3:00</button><button data-sec="300">5:00</button><button data-sec="600">10:00</button></div></div>
+</div></div>
+
+<div class="scrim" id="mOv"><div class="modal" style="width:min(980px,96vw)">
+ <div class="mh"><h3>Tất cả slide</h3><button class="xbtn" data-close aria-label="Đóng">✕</button></div>
+ <div class="mb"><div class="ovgrid" id="ovGrid"></div></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('chuade_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('chuade_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* toán */
+const renderMath=()=>{try{renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],macros:{'\\vec':'\\overrightarrow{#1}'},throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)renderMath();else addEventListener('load',renderMath);
+
+/* slide */
+const deck=$('#deck'), slides=$$('.slide',deck); let cur=0;
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);deck.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function frags(sl){const els=$$('.frag',sl);return{els,groups:[...new Set(els.map(e=>+e.dataset.f||0))].sort((a,b)=>a-b)}}
+function show(i,all){
+ i=Math.max(0,Math.min(slides.length-1,i));
+ slides.forEach(s=>s.classList.remove('active'));cur=i;const sl=slides[i];
+ frags(sl).els.forEach(e=>e.classList.toggle('on',!!all));
+ void sl.offsetWidth;sl.classList.add('active');
+ $('#progBar').style.width=((i+1)/slides.length*100)+'%';
+ $('#cnt').textContent=(i+1)+' / '+slides.length;
+ try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+function next(){
+ const{els,groups}=frags(slides[cur]);
+ const g=groups.find(g=>els.some(e=>(+e.dataset.f||0)===g&&!e.classList.contains('on')));
+ if(g!==undefined){els.filter(e=>(+e.dataset.f||0)===g).forEach(e=>e.classList.add('on'));return}
+ if(cur<slides.length-1)show(cur+1);
+}
+function prev(){
+ const{els,groups}=frags(slides[cur]);
+ const on=groups.filter(g=>els.some(e=>(+e.dataset.f||0)===g&&e.classList.contains('on')));
+ if(on.length){const g=on[on.length-1];els.filter(e=>(+e.dataset.f||0)===g).forEach(e=>e.classList.remove('on'));return}
+ if(cur>0)show(cur-1,true);
+}
+const startN=parseInt((location.hash||'').slice(1),10);
+show(isNaN(startN)?0:startN-1);
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n)&&n-1!==cur)show(n-1,true)});
+deck.addEventListener('click',e=>{if(e.target.closest('button,a,input,label'))return;if(anyOpen())return;next()});
+
+/* hộp thoại */
+const anyOpen=()=>$$('.scrim.show').length>0;
+function openM(id){$$('.scrim.show').forEach(m=>m.classList.remove('show'));$(id).classList.add('show')}
+function closeAll(){$$('.scrim.show').forEach(m=>m.classList.remove('show'))}
+$$('.scrim').forEach(s=>s.addEventListener('pointerdown',e=>{if(e.target===s)s.classList.remove('show')}));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.scrim').classList.remove('show')));
+
+/* gọi ngẫu nhiên */
+let called=store.get('called',[]), spinning=false;
+$('#size').value=store.get('size',40);
+$('#size').addEventListener('change',()=>{store.set('size',Math.max(2,Math.min(60,+$('#size').value||40)))});
+function meta(){$('#pmeta').textContent=called.length?('Đã gọi: '+called.join(', ')):'Chưa gọi bạn nào'}
+function openPicker(){openM('#mPick');meta()}
+function spin(){
+ if(spinning)return;const n=Math.max(2,Math.min(60,+$('#size').value||40));
+ let pool=[];for(let i=1;i<=n;i++)if(!$('#norep').checked||!called.includes(i))pool.push(i);
+ if(!pool.length){$('#pl').textContent='Đã gọi hết cả lớp — bấm Làm lại danh sách';return}
+ spinning=true;const st=$('#stage');st.classList.remove('land');let k=0;const steps=18;
+ const tick=()=>{$('#pn').textContent=pool[Math.floor(Math.random()*pool.length)];k++;
+  if(k<steps){setTimeout(tick,40+k*12)}else{const pick=pool[Math.floor(Math.random()*pool.length)];$('#pn').textContent=pick;$('#pl').textContent='Số thứ tự '+pick+' trả lời nhé';
+   if(!called.includes(pick))called.push(pick);store.set('called',called);meta();void st.offsetWidth;st.classList.add('land');spinning=false}};
+ tick();
+}
+$('#spin').addEventListener('click',spin);
+$('#preset').addEventListener('click',()=>{called=[];store.set('called',called);meta();$('#pn').textContent='?';$('#pl').textContent='Bấm Quay hoặc phím Space'});
+
+/* bấm giờ */
+const T={total:0,left:0,iv:null,paused:false,
+ start(sec){this.total=sec;this.left=sec;this.paused=false;$('#tpause').textContent='Dừng';$('#timerw').classList.remove('done');$('#timerw').classList.add('show');closeAll();this.paint();clearInterval(this.iv);this.iv=setInterval(()=>this.tick(),1000)},
+ tick(){if(this.paused)return;this.left--;if(this.left<=0){this.left=0;clearInterval(this.iv);this.iv=null;$('#timerw').classList.add('done')}this.paint()},
+ paint(){const m=Math.floor(this.left/60),s=this.left%60;$('#ttext').textContent=m+':'+String(s).padStart(2,'0');$('#tring').style.strokeDashoffset=100-(this.total?this.left/this.total*100:0)}};
+$('#tpause').addEventListener('click',()=>{T.paused=!T.paused;$('#tpause').textContent=T.paused?'Tiếp':'Dừng'});
+$('#tplus').addEventListener('click',()=>{T.left+=30;T.total=Math.max(T.total,T.left);if(!T.iv)T.iv=setInterval(()=>T.tick(),1000);$('#timerw').classList.remove('done');T.paint()});
+$('#tclose').addEventListener('click',()=>{clearInterval(T.iv);T.iv=null;$('#timerw').classList.remove('show','done')});
+$$('#mTimer [data-sec]').forEach(b=>b.addEventListener('click',()=>T.start(+b.dataset.sec)));
+document.addEventListener('click',e=>{const tm=e.target.closest('[data-timer]');if(tm)T.start(+tm.dataset.timer);if(e.target.closest('[data-pick]'))openPicker()});
+
+/* tổng quan */
+function openOverview(){
+ let h='',last='';
+ slides.forEach((s,i)=>{const p=s.dataset.part||'';if(p!==last){h+='<h4>'+p+'</h4>';last=p}
+  const t=(s.dataset.title||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  h+='<button data-go="'+i+'"'+(i===cur?' class="cur"':'')+'><b>'+(i+1)+'</b>'+t+'</button>'});
+ $('#ovGrid').innerHTML=h;openM('#mOv');
+}
+$('#ovGrid').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){closeAll();show(+b.dataset.go,false)}});
+
+function toggleFull(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
+
+/* thanh công cụ */
+const tb=$('#toolbar');let tbT;
+function wake(){tb.classList.remove('hide');clearTimeout(tbT);tbT=setTimeout(()=>{if(!tb.matches(':hover'))tb.classList.add('hide')},2600)}
+addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;({prev,next,pick:openPicker,timer:()=>openM('#mTimer'),overview:openOverview,full:toggleFull})[b.dataset.act]?.()});
+
+/* bàn phím */
+document.addEventListener('keydown',e=>{
+ const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+ if(e.key==='Escape'){closeAll();return}
+ if(typing)return;
+ if($('#mPick').classList.contains('show')){if(e.key===' '||e.key==='Enter'){e.preventDefault();spin()}return}
+ if(anyOpen())return;
+ const k=e.key;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+ else switch(k.toLowerCase()){case 'r':openPicker();break;case 't':openM('#mTimer');break;case 'o':openOverview();break;case 'f':toggleFull();break}
+});
+}
+</script>
+</body>
+</html>

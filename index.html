@@ -35,6 +35,9 @@ button,input{font-family:inherit;color:inherit}
 @keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 .frag{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .frag.on{opacity:1;transform:none}
+#deck.measure .frag{transform:none;transition:none}
+#deck.measure .ri .fx{position:static;visibility:visible}
+#deck.measure .ri .q{display:none}
 h1{font:800 104px/1 var(--head);letter-spacing:-.035em;margin:0}
 h2{font:800 50px/1.06 var(--head);letter-spacing:-.03em;margin:14px 0 0}
 h3{font:700 28px/1.15 var(--geo);margin:0}
@@ -96,7 +99,7 @@ b{font-weight:750}
 .road .n{font:800 56px/1 var(--geo);opacity:.25}
 .road h3{margin-top:18px;font-size:28px}
 .road ul{list-style:none;margin:18px 0 0;padding:0}
-.road li{font-size:21px;line-height:1.3;margin:10px 0;padding-left:20px;position:relative}
+.road li{font-size:24px;line-height:1.3;margin:10px 0;padding-left:20px;position:relative}
 .road li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.35}
 .road .who{margin-top:auto;font:700 18px var(--geo);color:var(--muted)}
 </style>
@@ -117,45 +120,45 @@ b{font-weight:750}
 .divider .big{font:800 200px/.8 var(--geo);color:var(--grey2);letter-spacing:-.04em}
 .divider h1{font-size:82px;margin-top:22px}
 .divider .sub{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.divider .sub div{background:var(--grey);border-radius:20px;padding:16px 20px;font-size:21px;color:var(--muted)}
+.divider .sub div{background:var(--grey);border-radius:20px;padding:16px 20px;font-size:25px;color:var(--muted)}
 .divider .sub b{display:block;font:700 15px var(--geo);letter-spacing:.06em;color:var(--ink);margin-bottom:6px}
 .divart{height:600px;display:grid;place-items:center;padding:0}
-.prob{display:grid;grid-template-columns:660px 1fr;gap:44px;height:100%;align-items:start}
+.prob{display:grid;grid-template-columns:600px 1fr;gap:44px;height:100%;align-items:start}
 .prob h2{font-size:44px}
-.de{margin-top:20px;font-size:24px;line-height:1.45;padding:24px 28px}
+.de{margin-top:18px;font-size:calc(29px*var(--k,1));line-height:1.42;padding:22px 26px}
 .de p+p{margin-top:8px}
 .fig{margin-top:18px;display:flex;justify-content:center}
 .fig svg{display:block}
-.data{display:grid;grid-template-columns:repeat(10,1fr);border-radius:14px;overflow:hidden;margin-top:12px;font:700 22px var(--geo);text-align:center;background:#fff}
+.data{display:grid;grid-template-columns:repeat(10,1fr);border-radius:14px;overflow:hidden;margin-top:12px;font:700 calc(26px*var(--k,1)) var(--geo);text-align:center;background:#fff}
 .data span{padding:9px 0 7px;border-right:2px solid var(--grey);border-bottom:2px solid var(--grey)}
 .qhead{font:700 22px var(--geo);color:var(--muted);margin-bottom:14px}
 .steps{display:flex;flex-direction:column;gap:9px}
-.st{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--grey);border-radius:20px;padding:11px 18px;font-size:21px;line-height:1.4}
+.st{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;background:var(--grey);border-radius:20px;padding:12px 18px;font-size:calc(28px*var(--k,1));line-height:1.38}
 .st .n{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 20px var(--geo)}
-.ans{display:flex;align-items:center;gap:18px;background:var(--g);color:#fff;border-radius:22px;padding:13px 22px;font:800 28px var(--geo)}
+.ans{display:flex;align-items:center;gap:18px;background:var(--g);color:#fff;border-radius:22px;padding:13px 22px;font:800 calc(36px*var(--k,1)) var(--geo)}
 .ans small{font:700 17px var(--geo);opacity:.8;letter-spacing:.06em}
-.warn{background:var(--ot);border-radius:22px;padding:11px 20px;font-size:18px;line-height:1.38}
+.warn{background:var(--ot);border-radius:22px;padding:12px 20px;font-size:calc(24px*var(--k,1));line-height:1.36}
 .warn b{color:var(--od);font-family:var(--geo)}
 .prac{display:grid;gap:24px;margin-top:30px;align-items:start}
 .prac.c2{grid-template-columns:1fr 1fr}.prac.c3{grid-template-columns:repeat(3,1fr)}
-.prac .box{font-size:23px;line-height:1.45}
+.prac .box{font-size:calc(28px*var(--k,1));line-height:1.42}
 .prac .box p+p{margin-top:8px}
-.prac .sol{margin-top:16px;background:var(--g);color:#fff;border-radius:20px;padding:16px 20px;font-size:21px;line-height:1.45}
-.prac .sol .r{font:800 28px var(--geo);margin-top:6px;display:block}
+.prac .sol{margin-top:16px;background:var(--g);color:#fff;border-radius:20px;padding:16px 20px;font-size:calc(26px*var(--k,1));line-height:1.42}
+.prac .sol .r{font:800 calc(34px*var(--k,1)) var(--geo);margin-top:6px;display:block}
 .prac .sol .katex{color:#fff}
 .hl{color:var(--od);font-weight:800}
-.rule{background:var(--bt);border-radius:22px;padding:14px 22px;font-size:20px;line-height:1.45;margin-bottom:12px}
-.rule .lb{display:block;font:800 15px var(--geo);letter-spacing:.06em;color:var(--bd);margin-bottom:4px}
+.rule{background:var(--bt);border-radius:22px;padding:14px 22px;font-size:calc(26px*var(--k,1));line-height:1.42;margin-bottom:12px}
+.rule .lb{display:block;font:800 18px var(--geo);letter-spacing:.06em;color:var(--bd);margin-bottom:4px}
 .rule p+p{margin-top:3px}
 .rule .lb em{font-style:normal;font-weight:600;letter-spacing:0;color:var(--faint)}
-.ri .q{color:var(--faint);font-style:italic;border-bottom:2px dashed var(--grey2)}
+.ri .q{color:var(--muted);font-style:italic;border-bottom:2px dashed var(--grey2)}
 .ri:has(.fx.on) .q{display:none}
 .ri .fx.frag{display:inline-block;transform:none}
 .ri .fx:not(.on){position:absolute;visibility:hidden}
 
 .st .n:empty{visibility:hidden}
-.st .why{display:block;font-size:17px;line-height:1.35;color:var(--muted);margin-top:3px}
-.hint{margin-top:10px;font-size:18px;line-height:1.4;color:var(--bd);background:#fff;border-radius:14px;padding:8px 12px}
+.st .why{display:block;font-size:calc(22px*var(--k,1));line-height:1.32;color:var(--muted);font-weight:600;margin-top:3px}
+.hint{margin-top:10px;font-size:calc(23px*var(--k,1));line-height:1.4;color:var(--bd);background:#fff;border-radius:14px;padding:8px 12px}
 .hint b{font-family:var(--geo)}
 
 </style>
@@ -187,7 +190,7 @@ b{font-weight:750}
    <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Tứ phân vị $Q_1$, $Q_3$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">sắp xếp tăng dần, chia đôi dãy; $Q_1$ = trung vị nửa dưới, $Q_3$ = trung vị nửa trên</span></p><p class="ri"><b>Khoảng tứ phân vị:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$\Delta_Q=Q_3-Q_1$</span></p><p class="ri"><b>Giá trị bất thường:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$x&lt;Q_1-1{,}5\Delta_Q$ hoặc $x&gt;Q_3+1{,}5\Delta_Q$</span></p></div>
    <div class="steps">
    <div class="st frag" data-f="4"><span class="n">1</span><div>Sắp xếp ($n=20$): 0, 50, 70, 100, <span class="hl">130, 140</span>, 140, 150, 160, 180 │ 180, 180, 190, 200, <span class="hl">200, 210</span>, 210, 220, 290, 340<span class="why">Vì sao: phải sắp xếp thì mới tìm được tứ phân vị. Mỗi nửa có 10 số.</span></div></div>
-   <div class="st frag" data-f="5"><span class="n">2</span><div>$Q_1=\dfrac{130+140}{2}=135$, &nbsp; $Q_3=\dfrac{200+210}{2}=205$, &nbsp; $\Delta_Q=205-135=70$<span class="why">Vì sao: mỗi nửa có 10 số (chẵn) nên trung vị là trung bình của số thứ 5 và 6 trong nửa đó.</span></div></div>
+   <div class="st frag" data-f="5"><span class="n">2</span><div>$Q_1=\tfrac{130+140}{2}=135$, &nbsp; $Q_3=\tfrac{200+210}{2}=205$, &nbsp; $\Delta_Q=205-135=70$<span class="why">Vì sao: mỗi nửa có 10 số (chẵn) nên trung vị là trung bình của số thứ 5 và 6 trong nửa đó.</span></div></div>
    <div class="st frag" data-f="6"><span class="n">3</span><div>$135-1{,}5\cdot70=30$ và $205+1{,}5\cdot70=310$ ⇒ bất thường: <b>0</b> (&lt; 30) và <b>340</b> (&gt; 310)<span class="why">Áp dụng quy tắc giá trị bất thường.</span></div></div>
    <div class="ans frag" data-f="7"><small>ĐÁP SỐ</small>T = 0 + 340 = 340</div>
    <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> quên sắp xếp; bỏ sót giá trị 0; tưởng 290 là bất thường (290 &lt; 310).</div>
@@ -200,14 +203,14 @@ b{font-weight:750}
 .s5top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
 .s5top h2{font-size:44px}
 .raw{margin-top:18px;padding:16px 22px}
-.raw .lbl,.srt .lbl{font:800 16px var(--geo);letter-spacing:.05em;color:var(--muted);margin-bottom:8px}
+.raw .lbl,.srt .lbl{font:800 19px var(--geo);letter-spacing:.05em;color:var(--muted);margin-bottom:8px}
 .rr{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.rr+.rr{margin-top:6px}
-.rr span{background:#fff;border-radius:10px;text-align:center;font:700 24px var(--geo);padding:8px 0 5px}
+.rr span{background:#fff;border-radius:10px;text-align:center;font:700 30px var(--geo);padding:8px 0 5px}
 .srt{margin-top:16px;padding:14px 18px 18px}
 .seq{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}
 .seq div{position:relative;text-align:center}
-.seq b{display:block;font:700 15px var(--geo);color:var(--faint);margin-bottom:4px}
-.seq span{display:block;background:#fff;border-radius:10px;font:700 22px var(--geo);padding:9px 0 6px}
+.seq b{display:block;font:700 19px var(--geo);color:var(--faint);margin-bottom:4px}
+.seq span{display:block;background:#fff;border-radius:10px;font:700 26px var(--geo);padding:9px 0 6px}
 .seq .mid span{background:var(--y)}.seq .mid b{color:var(--od)}
 .seq .ring{position:absolute;left:-5px;right:-5px;top:16px;bottom:-6px;border:4px solid var(--o);border-radius:50%}
 .split{position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--o)}
@@ -218,12 +221,12 @@ b{font-weight:750}
  <div class="box raw rv" style="--i:2"><div class="lbl">SỐ LIỆU ĐỀ CHO (mg) — CHƯA SẮP XẾP, n = 20</div><div class="rr"><span>0</span><span>340</span><span>70</span><span>140</span><span>200</span><span>180</span><span>210</span><span>150</span><span>100</span><span>130</span></div><div class="rr"><span>140</span><span>180</span><span>190</span><span>160</span><span>290</span><span>50</span><span>220</span><span>180</span><span>200</span><span>210</span></div></div>
  <div class="box y srt frag" data-f="4"><div class="lbl">SẮP XẾP TĂNG DẦN — SỐ NHỎ PHÍA TRÊN LÀ SỐ THỨ TỰ</div><div class="seq"><div><b>1</b><span>0</span></div><div><b>2</b><span>50</span></div><div><b>3</b><span>70</span></div><div><b>4</b><span>100</span></div><div><b>5</b><span>130</span></div><div><b>6</b><span>140</span></div><div><b>7</b><span>140</span></div><div><b>8</b><span>150</span></div><div><b>9</b><span>160</span></div><div class="mid"><b>10</b><span>180</span><i class="ring frag" data-f="5"></i></div><div class="mid"><b>11</b><span>180</span><i class="ring frag" data-f="5"></i></div><div><b>12</b><span>180</span></div><div><b>13</b><span>190</span></div><div><b>14</b><span>200</span></div><div><b>15</b><span>200</span></div><div><b>16</b><span>210</span></div><div><b>17</b><span>210</span></div><div><b>18</b><span>220</span></div><div><b>19</b><span>290</span></div><div><b>20</b><span>340</span></div></div></div>
  <div class="s5bot">
-  <div class="rule rv" style="--i:3;margin:0"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Bước đầu tiên:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">sắp xếp dãy số tăng dần</span></p><p class="ri"><b>$n$ lẻ:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">trung vị là số chính giữa, số thứ $\tfrac{n+1}{2}$</span></p><p class="ri"><b>$n$ chẵn:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">trung bình cộng của số thứ $\tfrac n2$ và số thứ $\tfrac n2+1$</span></p></div>
+  <div style="display:flex;flex-direction:column;gap:12px"><div class="rule rv" style="--i:3;margin:0"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Bước đầu tiên:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">sắp xếp dãy số tăng dần</span></p><p class="ri"><b>$n$ lẻ:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">trung vị là số chính giữa, số thứ $\tfrac{n+1}{2}$</span></p><p class="ri"><b>$n$ chẵn:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">trung bình cộng của số thứ $\tfrac n2$ và số thứ $\tfrac n2+1$</span></p></div>
+   <div class="ans frag" data-f="6"><small>ĐÁP SỐ</small>$M_e=\dfrac{180+180}{2}=180$ mg</div>
+   <div class="warn frag" data-f="7"><b>Lỗi hay gặp:</b> lấy số giữa của bảng <i>chưa sắp xếp</i>; với $n$ chẵn chỉ lấy một số.</div></div>
   <div class="steps">
    <div class="st frag" data-f="4"><span class="n">1</span><div>Sắp xếp tăng dần, đánh số thứ tự từ 1 đến 20.<span class="why">Vì sao: trung vị là số đứng giữa của dãy <b>đã sắp xếp</b>.</span></div></div>
    <div class="st frag" data-f="5"><span class="n">2</span><div>$n=20$ chẵn ⇒ lấy số thứ $\tfrac{20}{2}=10$ và số thứ 11: cả hai đều là <b>180</b>.<span class="why">Áp dụng trường hợp $n$ chẵn.</span></div></div>
-   <div class="ans frag" data-f="6"><small>ĐÁP SỐ</small>$M_e=\dfrac{180+180}{2}=180$ mg</div>
-   <div class="warn frag" data-f="7"><b>Lỗi hay gặp:</b> lấy số giữa của bảng <i>chưa sắp xếp</i>; với $n$ chẵn chỉ lấy một số.</div>
   </div>
  </div>
 </section>
@@ -262,7 +265,7 @@ b{font-weight:750}
     <text x="38" y="74" font-family="League Spartan,sans-serif" font-weight="700" font-size="14" fill="#C9612F">60°</text></svg></div>
   </div>
   <div>
-   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Định lí sin:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$ — cạnh chia sin của góc đối diện</span></p><p class="ri"><b>Chu vi đường tròn:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$C=2\pi R$</span></p><p class="ri"><b>$\sin60^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$=\tfrac{\sqrt3}{2}$</span></p></div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Định lí sin:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$ — cạnh chia sin của góc đối diện</span></p><p class="ri"><b>Chu vi đường tròn:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$C=2\pi R$</span></p><p class="ri"><b>$\sin60^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">bằng $\tfrac{\sqrt3}{2}$</span></p></div>
    <div class="steps">
    <div class="st frag" data-f="4"><span class="n">1</span><div>Bờ hồ đi qua $A,B,C$ ⇒ bờ hồ là <b>đường tròn ngoại tiếp</b> tam giác $ABC$.<span class="why">Vì sao: đường tròn đi qua ba đỉnh tam giác chính là đường tròn ngoại tiếp.</span></div></div>
    <div class="st frag" data-f="5"><span class="n">2</span><div>$2R=\dfrac{AC}{\sin B}=\dfrac{3}{\frac{\sqrt3}{2}}=2\sqrt3$ ⇒ $R=\sqrt3$<span class="why">Định lí sin: cạnh $AC$ nằm đối diện góc $B$.</span></div></div>
@@ -336,7 +339,7 @@ b{font-weight:750}
     <g font-family="League Spartan,sans-serif" font-weight="800" font-size="16"><text x="100" y="153" fill="#3A7A52">F₁</text><text x="40" y="74" fill="#3576B4">F₂</text><text x="150" y="44" fill="#18201B">F₁+F₂</text><text x="62" y="126" fill="#C9612F" font-size="14">45°</text></g></svg></div>
   </div>
   <div>
-   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Quy tắc hình bình hành:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">hợp lực $\vec F_1+\vec F_2$ là đường chéo hình bình hành dựng trên hai lực</span></p><p class="ri"><b>Độ lớn hợp lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$|\vec F_1+\vec F_2|^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$, $\alpha$ là góc giữa hai lực</span></p><p class="ri"><b>$\cos45^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$=\tfrac{\sqrt2}{2}$</span></p></div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Quy tắc hình bình hành:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">hợp lực $\vec F_1+\vec F_2$ là đường chéo hình bình hành dựng trên hai lực</span></p><p class="ri"><b>Độ lớn hợp lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$|\vec F_1+\vec F_2|^2=F_1^2+F_2^2+2F_1F_2\cos\alpha$, $\alpha$ là góc giữa hai lực</span></p><p class="ri"><b>$\cos45^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">bằng $\tfrac{\sqrt2}{2}$</span></p></div>
    <div class="steps">
    <div class="st frag" data-f="4"><span class="n">1</span><div>$|\vec F_1+\vec F_2|^2=100^2+100^2+2\cdot100\cdot100\cos45^\circ$<span class="why">Thay $F_1=F_2=100$, $\alpha=45^\circ$ vào công thức.</span></div></div>
    <div class="st frag" data-f="5"><span class="n">2</span><div>$=20\,000+10\,000\sqrt2\approx34\,142$ ⇒ $|\vec F_1+\vec F_2|\approx184{,}8$ N<span class="why">Lấy căn bậc hai, rồi làm tròn đến hàng đơn vị.</span></div></div>
@@ -359,7 +362,7 @@ b{font-weight:750}
     <g font-family="League Spartan,sans-serif" font-weight="700" font-size="13" fill="#56605A"><text x="70" y="80">120°</text><text x="124" y="80">120°</text><text x="96" y="136">120°</text></g></svg></div>
   </div>
   <div>
-   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Độ lớn tổng hai lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$|\vec F_2+\vec F_3|^2=F_2^2+F_3^2+2F_2F_3\cos\alpha$</span></p><p class="ri"><b>$\cos120^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">$=-\tfrac12$</span></p><p class="ri"><b>Hai vectơ đối nhau:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$\vec a+(-\vec a)=\vec 0$</span></p></div>
+   <div class="rule rv" style="--i:2"><span class="lb">CÔNG THỨC SỬ DỤNG <em>— hỏi HS trước, bấm → để hiện</em></span><p class="ri"><b>Độ lớn tổng hai lực:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="1">$|\vec F_2+\vec F_3|^2=F_2^2+F_3^2+2F_2F_3\cos\alpha$</span></p><p class="ri"><b>$\cos120^\circ$:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="2">bằng $-\tfrac12$</span></p><p class="ri"><b>Hai vectơ đối nhau:</b> <span class="q">công thức là gì?</span><span class="fx frag" data-f="3">$\vec a+(-\vec a)=\vec 0$</span></p></div>
    <div class="steps">
    <div class="st frag" data-f="4"><span class="n">1</span><div>$|\vec F_2+\vec F_3|^2=30^2+30^2+2\cdot30\cdot30\cdot\left(-\tfrac12\right)=900$ ⇒ $|\vec F_2+\vec F_3|=30$ N<span class="why">Cộng trước hai lực $\vec F_2,\vec F_3$ bằng công thức hình bình hành.</span></div></div>
    <div class="st frag" data-f="5"><span class="n">2</span><div>Hình bình hành là hình thoi ⇒ $\vec F_2+\vec F_3$ nằm trên phân giác, <b>ngược hướng</b> $\vec F_1$ ⇒ $\vec F_2+\vec F_3=-\vec F_1$<span class="why">Vì sao: đường chéo hình thoi chia đôi góc $120^\circ$, còn $\vec F_1$ ở phía đối diện.</span></div></div>
@@ -563,7 +566,7 @@ b{font-weight:750}
    <div class="st frag" data-f="4"><span class="n">1</span><div>$\vec{AM}=\tfrac12(\vec{AB}+\vec{AC})$<span class="why">Công thức trung điểm cho $M$.</span></div></div>
    <div class="st frag" data-f="5"><span class="n">2</span><div>$\vec{AI}=\tfrac12\vec{AM}=\tfrac14\vec{AB}+\tfrac14\vec{AC}$<span class="why">$I$ là trung điểm $AM$ nên $\vec{AI}$ bằng nửa $\vec{AM}$.</span></div></div>
    <div class="st frag" data-f="6"><span class="n">3</span><div>$\vec{BK}=\vec{AK}-\vec{AB}=\tfrac13\vec{AC}-\vec{AB}$<span class="why">Quy tắc hiệu với điểm đầu chung là $A$.</span></div></div>
-   <div class="ans frag" data-f="7" style="font-size:26px"><small>ĐÁP SỐ</small>$\vec{AI}=\tfrac14\vec{AB}+\tfrac14\vec{AC}$ · $\vec{BK}=-\vec{AB}+\tfrac13\vec{AC}$</div>
+   <div class="ans frag" data-f="7" style="font-size:calc(30px*var(--k,1))"><small>ĐÁP SỐ</small>$\vec{AI}=\tfrac14\vec{AB}+\tfrac14\vec{AC}$ · $\vec{BK}=-\vec{AB}+\tfrac13\vec{AC}$</div>
    <div class="warn frag" data-f="8"><b>Lỗi hay gặp:</b> viết $\vec{BK}=\vec{AB}-\vec{AK}$ (trừ ngược); quên nhân $\tfrac12$ hai lần.</div>
    </div></div>
  </div>
@@ -572,7 +575,7 @@ b{font-weight:750}
 <section class="slide" data-part="Dạng 5" data-title="Đề 05 · IV.2 — Hình bình hành, trọng tâm">
  <div class="prob">
   <div><span class="tag rv">Đề 05 · Phần IV · Câu 2 · 1,5 điểm</span><h2 class="rv" style="--i:1">Hình bình hành và trọng tâm</h2>
-   <div class="box de rv" style="--i:2;font-size:22px"><p>$ABCD$ là hình bình hành: $AB=a$, $AD=a\sqrt2$, $\widehat{BAD}=120^\circ$.</p><p>a) Tính $\vec{AB}\cdot\vec{AD}$.</p><p>b) $M\in AB$, $N\in CD$: $AM=\tfrac12AB$, $CN=\tfrac13CD$; $G$ là trọng tâm $\triangle BMN$. Chứng minh $\vec{AG}=-\tfrac13\vec{DB}+\tfrac{19}{18}\vec{DC}$.</p></div>
+   <div class="box de rv" style="--i:2"><p>$ABCD$ là hình bình hành: $AB=a$, $AD=a\sqrt2$, $\widehat{BAD}=120^\circ$.</p><p>a) Tính $\vec{AB}\cdot\vec{AD}$.</p><p>b) $M\in AB$, $N\in CD$: $AM=\tfrac12AB$, $CN=\tfrac13CD$; $G$ là trọng tâm $\triangle BMN$. Chứng minh $\vec{AG}=-\tfrac13\vec{DB}+\tfrac{19}{18}\vec{DC}$.</p></div>
    <div class="fig rv" style="--i:3"><svg width="340" height="230" viewBox="0 0 240 160" aria-label="Hình bình hành ABCD với M, N, G">
     <polygon points="90,145 205,145 155,35 40,35" fill="#F1F1F0" stroke="#18201B" stroke-width="3" stroke-linejoin="round"/>
     <polygon points="205,145 147.5,145 116.7,35" fill="#E7F1FB" stroke="#4A93D6" stroke-width="2.5" stroke-linejoin="round"/>
@@ -588,7 +591,7 @@ b{font-weight:750}
    <div class="st frag" data-f="6"><span class="n">b</span><div>Đặt $\vec b=\vec{AB}$, $\vec d=\vec{AD}$: $\vec{AM}=\tfrac12\vec b$; $\vec{AN}=(\vec b+\vec d)-\tfrac13\vec b=\tfrac23\vec b+\vec d$<span class="why">Quy tắc ba điểm; $\vec{CN}$ ngược hướng $\vec{AB}$ nên mang dấu trừ.</span></div></div>
    <div class="st frag" data-f="7"><span class="n"></span><div>$\vec{AG}=\tfrac13\left(\vec b+\tfrac12\vec b+\tfrac23\vec b+\vec d\right)=\tfrac{13}{18}\vec b+\tfrac13\vec d$<span class="why">Công thức trọng tâm.</span></div></div>
    <div class="st frag" data-f="8"><span class="n"></span><div>Vế phải: $-\tfrac13(\vec b-\vec d)+\tfrac{19}{18}\vec b=\tfrac{13}{18}\vec b+\tfrac13\vec d$ ⇒ đpcm<span class="why">Thay $\vec{DB}=\vec b-\vec d$, $\vec{DC}=\vec b$ rồi so sánh hai vế.</span></div></div>
-   <div class="ans frag" data-f="9" style="font-size:26px"><small>ĐÁP SỐ</small>a) −a²√2⁄2 · b) đã chứng minh</div>
+   <div class="ans frag" data-f="9" style="font-size:calc(30px*var(--k,1))"><small>ĐÁP SỐ</small>a) −a²√2⁄2 · b) đã chứng minh</div>
    <div class="warn frag" data-f="10"><b>Lỗi hay gặp:</b> quên $\cos120^\circ$ âm; viết $\vec{CN}=+\tfrac13\vec b$.</div>
    </div></div>
  </div>
@@ -608,12 +611,12 @@ b{font-weight:750}
 <!-- ============ TỔNG KẾT ============ -->
 <style>
 .key{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:34px}
-.krow{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;background:var(--grey);border-radius:20px;padding:16px 22px;font-size:22px}
-.krow .s{font:800 20px var(--geo)}
+.krow{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;background:var(--grey);border-radius:20px;padding:16px 22px;font-size:calc(26px*var(--k,1))}
+.krow .s{font:800 22px var(--geo)}
 .krow .v{font:800 30px var(--geo);color:#fff;background:var(--g);border-radius:14px;padding:10px 18px 6px;min-width:120px;text-align:center}
 .krow .v.frag{opacity:0}.krow .v.frag.on{opacity:1}
 .recap{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:36px}
-.recap .box{min-height:300px;font-size:22px;line-height:1.45}
+.recap .box{min-height:300px;font-size:calc(26px*var(--k,1));line-height:1.42}
 .recap h3{font-size:24px;margin-bottom:14px}
 </style>
 <section class="slide" data-part="Tổng kết" data-title="Bảng đáp án Phần III">
@@ -730,7 +733,8 @@ const store={get(k,d){try{const v=localStorage.getItem('chuade_'+k);return v===n
 
 /* toán */
 const renderMath=()=>{try{renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],macros:{'\\vec':'\\overrightarrow{#1}'},throwOnError:false})}catch(e){}};
-if(window.renderMathInElement)renderMath();else addEventListener('load',renderMath);
+const ready=()=>{renderMath();try{(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{try{autofit()}catch(e){}})}catch(e){}};
+if(document.readyState==='complete')setTimeout(ready,0);else addEventListener('load',ready);
 
 /* slide */
 const deck=$('#deck'), slides=$$('.slide',deck); let cur=0;
@@ -751,6 +755,20 @@ function next(){
  const g=groups.find(g=>els.some(e=>(+e.dataset.f||0)===g&&!e.classList.contains('on')));
  if(g!==undefined){els.filter(e=>(+e.dataset.f||0)===g).forEach(e=>e.classList.add('on'));return}
  if(cur<slides.length-1)show(cur+1);
+}
+
+/* tự co chữ cho vừa khung */
+function autofit(){
+ deck.classList.add('measure');
+ const sc=deck.getBoundingClientRect().height/900;
+ slides.forEach(sl=>{
+  let k=1;sl.style.setProperty('--k',k);
+  const over=()=>{const top=sl.getBoundingClientRect().top;let m=0;
+   sl.querySelectorAll('.de,.steps,.prac,.rule,.fig,.actions,.key,.recap,.srt,.s5bot,.ans,.warn,.st').forEach(e=>{const b=(e.getBoundingClientRect().bottom-top)/sc;if(b>m)m=b});
+   return m>900-44};
+  while(over()&&k>0.74){k=+(k-0.03).toFixed(2);sl.style.setProperty('--k',k)}
+ });
+ deck.classList.remove('measure');
 }
 function prev(){
  const{els,groups}=frags(slides[cur]);
